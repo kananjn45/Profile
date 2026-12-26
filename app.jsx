@@ -3,10 +3,18 @@
 // Built with empathy, clarity, and craft. Zero emojis.
 // ==========================================================================
 
-const { useState, useEffect, useRef } = React;
+const { useState, useEffect, useRef, useMemo } = React;
 
-// Import Firebase config
+// Import Firebase config & live GitHub/LeetCode activity helpers
 import { firebaseConfig, isFirebaseConfigured } from './firebase-config.js';
+import {
+  getInitialCodingState,
+  fetchCodingActivity,
+  groupDaysByMonth,
+  formatReadableDate,
+  GITHUB_PROFILE_URL,
+  LEETCODE_PROFILE_URL
+} from './coding-stats.js';
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
 import { getFirestore, collection, addDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
 
@@ -181,10 +189,11 @@ function Navbar({ isDark, setIsDark }) {
         </a>
 
         {/* Desktop Links (Simple & Human) */}
-        <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-[#4A564C] dark:text-[#A8BBA7]">
+        <nav className="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium text-[#4A564C] dark:text-[#A8BBA7]">
           <a href="#about" className="hover:text-[#4D684B] dark:hover:text-[#F2F6F2] transition-colors">About</a>
           <a href="#projects" className="hover:text-[#4D684B] dark:hover:text-[#F2F6F2] transition-colors">Projects</a>
           <a href="#skills" className="hover:text-[#4D684B] dark:hover:text-[#F2F6F2] transition-colors">Skills</a>
+          <a href="#activity" className="hover:text-[#4D684B] dark:hover:text-[#F2F6F2] transition-colors">Activity</a>
           <a href="#experience" className="hover:text-[#4D684B] dark:hover:text-[#F2F6F2] transition-colors">Experience</a>
           <a href="#contact" className="hover:text-[#4D684B] dark:hover:text-[#F2F6F2] transition-colors">Contact</a>
         </nav>
@@ -246,6 +255,7 @@ function Navbar({ isDark, setIsDark }) {
           <a href="#about" onClick={() => setMobileMenuOpen(false)}>About</a>
           <a href="#projects" onClick={() => setMobileMenuOpen(false)}>Projects</a>
           <a href="#skills" onClick={() => setMobileMenuOpen(false)}>Skills</a>
+          <a href="#activity" onClick={() => setMobileMenuOpen(false)}>Activity</a>
           <a href="#experience" onClick={() => setMobileMenuOpen(false)}>Experience</a>
           <a href="#contact" onClick={() => setMobileMenuOpen(false)}>Contact</a>
           <div className="pt-2 flex flex-col gap-2">
@@ -718,6 +728,612 @@ function Skills() {
 }
 
 // ==========================================================================
+// GitHub & LeetCode Coding Activity Section (Light & Dark + Responsive)
+// ==========================================================================
+function LeetCodeMark({ className = "w-4 h-4" }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden="true">
+      <path
+        d="M16.102 17.93l-2.697 2.607c-.466.467-1.111.662-1.823.662s-1.357-.195-1.824-.662l-4.332-4.363c-.467-.467-.702-1.15-.702-1.863s.235-1.357.702-1.824l4.319-4.38c.467-.467 1.125-.645 1.837-.645s1.357.195 1.823.662l2.697 2.606c.514.515 1.365.497 1.9-.038.535-.536.553-1.387.039-1.901l-2.609-2.636a5.055 5.055 0 0 0-2.445-1.337l2.467-2.503c.516-.514.498-1.366-.037-1.901-.535-.535-1.387-.552-1.902-.038l-10.1 10.101c-.981.982-1.494 2.337-1.494 3.835 0 1.498.513 2.895 1.494 3.875l4.347 4.361c.981.979 2.337 1.452 3.834 1.452s2.853-.512 3.835-1.494l2.609-2.637c.514-.514.496-1.365-.039-1.9s-1.386-.553-1.899-.039z"
+        fill="currentColor"
+      />
+      <path
+        d="M20.811 13.01H10.666c-.702 0-1.27.604-1.27 1.346s.568 1.346 1.27 1.346h10.145c.701 0 1.27-.604 1.27-1.346s-.569-1.346-1.27-1.346z"
+        fill="#D97706"
+      />
+    </svg>
+  );
+}
+
+function polarToCartesian(cx, cy, r, angleDeg) {
+  const rad = (angleDeg * Math.PI) / 180;
+  return {
+    x: cx + r * Math.cos(rad),
+    y: cy + r * Math.sin(rad)
+  };
+}
+
+function describeArc(cx, cy, r, startAngle, endAngle) {
+  const start = polarToCartesian(cx, cy, r, startAngle);
+  const end = polarToCartesian(cx, cy, r, endAngle);
+  const largeArc = endAngle - startAngle > 180 ? 1 : 0;
+  return `M ${start.x.toFixed(2)} ${start.y.toFixed(2)} A ${r} ${r} 0 ${largeArc} 1 ${end.x.toFixed(2)} ${end.y.toFixed(2)}`;
+}
+
+function LeetCodeSolvedWidget({ leetcode, isDark }) {
+  const [hoveredDiff, setHoveredDiff] = useState(null);
+
+  const totalQ = Math.max(1, leetcode.totalQuestions || 4152);
+  const totalGapDeg = 98; // Generous open bottom mouth so "0 Attempting" never touches arc tips
+  const segGapDeg = 7;
+  const totalSweep = 360 - totalGapDeg; // 262 deg
+  const drawableSweep = totalSweep - segGapDeg * 2; // 248 deg
+
+  const easyShare = (leetcode.totalEasy || 982) / totalQ;
+  const medShare = (leetcode.totalMedium || 2166) / totalQ;
+  const hardShare = (leetcode.totalHard || 1004) / totalQ;
+
+  const startDeg = 90 + totalGapDeg / 2; // 131 deg (bottom-left)
+  const easyStart = startDeg;
+  const easyEnd = easyStart + easyShare * drawableSweep;
+  const medStart = easyEnd + segGapDeg;
+  const medEnd = medStart + medShare * drawableSweep;
+  const hardStart = medEnd + segGapDeg;
+  const hardEnd = hardStart + hardShare * drawableSweep;
+
+  const segments = [
+    {
+      key: 'easy',
+      label: 'Easy',
+      solved: leetcode.easySolved,
+      total: leetcode.totalEasy,
+      start: easyStart,
+      end: easyEnd,
+      color: isDark ? '#2DD4BF' : '#0D9488',
+      trackColor: isDark ? 'rgba(45, 212, 191, 0.22)' : 'rgba(13, 148, 136, 0.16)',
+      textClass: 'text-[#0D9488] dark:text-[#2DD4BF]'
+    },
+    {
+      key: 'medium',
+      label: 'Med.',
+      solved: leetcode.mediumSolved,
+      total: leetcode.totalMedium,
+      start: medStart,
+      end: medEnd,
+      color: isDark ? '#FBBF24' : '#D97706',
+      trackColor: isDark ? 'rgba(251, 191, 36, 0.22)' : 'rgba(217, 119, 6, 0.16)',
+      textClass: 'text-[#D97706] dark:text-[#FBBF24]'
+    },
+    {
+      key: 'hard',
+      label: 'Hard',
+      solved: leetcode.hardSolved,
+      total: leetcode.totalHard,
+      start: hardStart,
+      end: hardEnd,
+      color: isDark ? '#FB7185' : '#E11D48',
+      trackColor: isDark ? 'rgba(251, 113, 133, 0.22)' : 'rgba(225, 29, 72, 0.16)',
+      textClass: 'text-[#E11D48] dark:text-[#FB7185]'
+    }
+  ];
+
+  const activeSegment = segments.find(s => s.key === hoveredDiff) || null;
+  const centerValue = activeSegment ? activeSegment.solved : leetcode.totalSolved;
+  const centerTotal = activeSegment ? activeSegment.total : leetcode.totalQuestions;
+  const centerPercent = activeSegment
+    ? `${((activeSegment.solved / Math.max(1, activeSegment.total)) * 100).toFixed(1)}%`
+    : null;
+
+  return (
+    <div className="flex flex-col sm:flex-row items-center justify-between gap-4 sm:gap-5 my-auto py-1">
+      {/* Multi-Segment Circular Gauge */}
+      <div className="relative w-[160px] h-[160px] shrink-0 flex items-center justify-center">
+        <svg viewBox="0 0 160 160" className="w-full h-full overflow-visible" role="img" aria-label={`LeetCode solved: ${leetcode.totalSolved} out of ${leetcode.totalQuestions}`}>
+          {segments.map(seg => {
+            const span = seg.end - seg.start;
+            const ratio = Math.min(1, Math.max(0, seg.solved / Math.max(1, seg.total)));
+            const activeSpan = seg.solved > 0 ? Math.max(0.6, ratio * span) : 0;
+            const isDimmed = hoveredDiff && hoveredDiff !== seg.key;
+
+            return (
+              <g
+                key={seg.key}
+                className="cursor-pointer transition-opacity duration-200"
+                style={{ opacity: isDimmed ? 0.35 : 1 }}
+                onMouseEnter={() => setHoveredDiff(seg.key)}
+                onMouseLeave={() => setHoveredDiff(null)}
+              >
+                <path
+                  d={describeArc(80, 80, 65, seg.start, seg.end)}
+                  fill="none"
+                  stroke={seg.trackColor}
+                  strokeWidth={hoveredDiff === seg.key ? 8 : 6.5}
+                  strokeLinecap="round"
+                />
+                {activeSpan > 0 && (
+                  <path
+                    d={describeArc(80, 80, 65, seg.start, Math.min(seg.end, seg.start + activeSpan))}
+                    fill="none"
+                    stroke={seg.color}
+                    strokeWidth={hoveredDiff === seg.key ? 8.5 : 7}
+                    strokeLinecap="round"
+                  />
+                )}
+              </g>
+            );
+          })}
+        </svg>
+
+        <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none select-none pb-2">
+          <div className="flex items-baseline gap-0.5 leading-none">
+            <span className="font-serif text-3xl font-semibold text-[#1C241E] dark:text-[#F2F6F2]">
+              {centerValue}
+            </span>
+            <span className="font-mono text-xs text-[#526054] dark:text-[#8E9F90]">
+              /{centerTotal}
+            </span>
+          </div>
+          <div className="mt-1.5 flex items-center gap-1 text-xs font-medium text-[#4A564C] dark:text-[#A8BBA7]">
+            {activeSegment ? (
+              <span className={`font-semibold ${activeSegment.textClass}`}>
+                {activeSegment.label} ({centerPercent})
+              </span>
+            ) : (
+              <>
+                <i className="fas fa-check text-[#0D9488] dark:text-[#2DD4BF] text-[10px]"></i>
+                <span>Solved</span>
+              </>
+            )}
+          </div>
+        </div>
+
+        <div className="absolute bottom-2 inset-x-0 text-center pointer-events-none select-none font-mono text-[10px] text-[#526054] dark:text-[#8E9F90]">
+          {leetcode.attempting ?? 0} Attempting
+        </div>
+      </div>
+
+      {/* Stacked Easy / Med. / Hard Cards */}
+      <div className="w-full sm:flex-1 flex flex-col gap-2.5">
+        {segments.map(seg => {
+          const isHovered = hoveredDiff === seg.key;
+          return (
+            <div
+              key={seg.key}
+              onMouseEnter={() => setHoveredDiff(seg.key)}
+              onMouseLeave={() => setHoveredDiff(null)}
+              onClick={() => setHoveredDiff(hoveredDiff === seg.key ? null : seg.key)}
+              className={`cursor-pointer rounded-xl px-3.5 py-2.5 bg-[#FEFAF3] dark:bg-[#131A14] border transition-all ${
+                isHovered
+                  ? 'border-[#84A282] dark:border-[#A3C49D] shadow-sm'
+                  : 'border-[#B8CFB3]/30 dark:border-[#243226]'
+              }`}
+            >
+              <div className="flex items-center justify-between gap-3">
+                <span className={`text-xs font-semibold ${seg.textClass}`}>{seg.label}</span>
+                <div className="font-mono text-xs sm:text-sm font-semibold text-[#1C241E] dark:text-[#F2F6F2]">
+                  {seg.solved}
+                  <span className="text-[11px] font-normal text-[#526054] dark:text-[#8E9F90]">/{seg.total}</span>
+                </div>
+              </div>
+              <div className="mt-1.5 h-1 w-full rounded-full bg-[#E7ECE4] dark:bg-[#222E24] overflow-hidden">
+                <div
+                  className="h-full rounded-full transition-all duration-500"
+                  style={{
+                    width: seg.solved > 0 ? `${Math.max(2.5, (seg.solved / Math.max(1, seg.total)) * 100)}%` : '0%',
+                    backgroundColor: seg.color
+                  }}
+                ></div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function ActivityHeatmap({
+  platformLabel,
+  totalCount,
+  unitSingular,
+  unitPlural,
+  activeDays,
+  maxStreak,
+  streakLabel,
+  days,
+  isDark
+}) {
+  const scrollRef = useRef(null);
+  const [selectedCell, setSelectedCell] = useState(null);
+  const months = useMemo(() => groupDaysByMonth(days), [days]);
+
+  // On mobile/tablet, scroll smoothly to the latest months (rightmost end) initially
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    if (window.innerWidth < 1024) {
+      el.scrollLeft = el.scrollWidth;
+    }
+  }, [months.length]);
+
+  const levelPalette = isDark
+    ? ['#222E24', '#235A31', '#2F8544', '#3BB158', '#4FE071']
+    : ['#E7ECE4', '#C4DEC0', '#8BB387', '#5B8258', '#385736'];
+
+  const formatCellTooltip = (cell) => {
+    const unit = cell.count === 1 ? unitSingular : unitPlural;
+    const prefix = cell.count === 0 ? `No ${unitPlural}` : `${cell.count} ${unit}`;
+    return `${prefix} on ${formatReadableDate(cell.date)}`;
+  };
+
+  return (
+    <div>
+      {/* Header Stats Row */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+        <div className="flex items-center flex-wrap gap-2">
+          <span className="font-mono text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md bg-[#F6E2E9] dark:bg-[#223023] text-[#4D684B] dark:text-[#A3C49D]">
+            {platformLabel}
+          </span>
+          <div className="text-sm sm:text-base text-[#1C241E] dark:text-[#F2F6F2]">
+            <strong className="font-serif text-lg sm:text-xl font-semibold">{totalCount}</strong>{' '}
+            <span className="text-xs sm:text-sm text-[#4A564C] dark:text-[#A8BBA7]">
+              {totalCount === 1 ? unitSingular : unitPlural} in the past year
+            </span>
+          </div>
+        </div>
+
+        <div className="flex items-center flex-wrap gap-x-4 gap-y-1 text-xs text-[#526054] dark:text-[#8E9F90]">
+          <span>
+            Total active days:{' '}
+            <strong className="font-semibold text-[#1C241E] dark:text-[#F2F6F2]">{activeDays}</strong>
+          </span>
+          <span>
+            {streakLabel}:{' '}
+            <strong className="font-semibold text-[#1C241E] dark:text-[#F2F6F2]">{maxStreak}</strong>
+          </span>
+        </div>
+      </div>
+
+      {/* 12-Month Calendar Container */}
+      <div className="rounded-xl sm:rounded-2xl bg-[#FEFAF3] dark:bg-[#131A14] border border-[#B8CFB3]/30 dark:border-[#243226] p-3 sm:p-4">
+        <div
+          ref={scrollRef}
+          className="overflow-x-auto pb-2"
+          style={{ scrollbarWidth: 'thin' }}
+        >
+          <div className="inline-flex lg:flex items-start lg:justify-between gap-[5px] lg:gap-[6px] min-w-max lg:min-w-0 lg:w-full">
+            {months.map((month) => (
+              <div key={month.key} className="flex flex-col items-center shrink-0">
+                <div className="flex gap-[2px]">
+                  {month.weeks.map((week, wIdx) => (
+                    <div key={wIdx} className="flex flex-col gap-[2px]">
+                      {week.map((day, dIdx) => {
+                        if (!day) {
+                          return (
+                            <span
+                              key={dIdx}
+                              className="w-[10px] h-[10px] lg:w-[11px] lg:h-[11px] rounded-[2px] bg-transparent pointer-events-none"
+                              aria-hidden="true"
+                            />
+                          );
+                        }
+                        const isSelected = selectedCell?.date === day.date;
+                        const bgColor = levelPalette[day.level] || levelPalette[0];
+                        return (
+                          <button
+                            key={day.date}
+                            type="button"
+                            onMouseEnter={() => setSelectedCell(day)}
+                            onMouseLeave={() => setSelectedCell(null)}
+                            onFocus={() => setSelectedCell(day)}
+                            onBlur={() => setSelectedCell(null)}
+                            onClick={() => setSelectedCell(isSelected ? null : day)}
+                            title={formatCellTooltip(day)}
+                            aria-label={formatCellTooltip(day)}
+                            className={`w-[10px] h-[10px] lg:w-[11px] lg:h-[11px] rounded-[2.5px] transition-transform duration-150 focus:outline-none ${
+                              isSelected ? 'ring-1 ring-[#1C241E] dark:ring-[#F2F6F2] scale-125 z-10' : 'hover:scale-110'
+                            }`}
+                            style={{ backgroundColor: bgColor }}
+                          />
+                        );
+                      })}
+                    </div>
+                  ))}
+                </div>
+                <span className="mt-2 font-mono text-[10px] text-[#526054] dark:text-[#8E9F90] h-3.5 leading-none select-none">
+                  {month.showLabel ? month.label : ''}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Interactive Readout + Intensity Legend */}
+        <div className="mt-2.5 pt-2 border-t border-[#B8CFB3]/20 dark:border-[#243226] flex items-center justify-between flex-wrap gap-2 text-[11px] text-[#526054] dark:text-[#8E9F90]">
+          <span className="font-mono truncate">
+            {selectedCell ? formatCellTooltip(selectedCell) : 'Hover or tap any day for details'}
+          </span>
+
+          <div className="flex items-center gap-1.5 ml-auto">
+            <span>Less</span>
+            {levelPalette.map((color, idx) => (
+              <span
+                key={idx}
+                className="w-2.5 h-2.5 rounded-[2px] inline-block"
+                style={{ backgroundColor: color }}
+                aria-hidden="true"
+              />
+            ))}
+            <span>More</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function CodingActivity({ isDark }) {
+  const [activity, setActivity] = useState(() => getInitialCodingState());
+  const [syncing, setSyncing] = useState(() => !getInitialCodingState().isFreshCache);
+
+  useEffect(() => {
+    if (activity.isFreshCache) {
+      setSyncing(false);
+      return;
+    }
+    let cancelled = false;
+    (async () => {
+      try {
+        const fresh = await fetchCodingActivity(activity);
+        if (!cancelled) {
+          setActivity(fresh);
+        }
+      } catch {
+        // Keep initial snapshot/cache seamlessly
+      } finally {
+        if (!cancelled) setSyncing(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const { github, leetcode, isLive } = activity;
+
+  return (
+    <section id="activity" className="scroll-mt-16 sm:scroll-mt-20 py-6 sm:py-10 md:py-16 border-b border-[#B8CFB3]/25 dark:border-[#273529] transition-colors">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+
+        {/* Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5 sm:mb-8">
+          <div className="max-w-2xl">
+            <span className="font-mono text-xs uppercase tracking-widest text-[#4D684B] dark:text-[#A3C49D] font-semibold">
+              Code & Consistency
+            </span>
+            <h2 className="font-serif text-2xl sm:text-4xl text-[#1C241E] dark:text-[#F2F6F2] font-normal mt-1 mb-2">
+              GitHub & LeetCode Activity
+            </h2>
+            <p className="text-xs sm:text-base text-[#4A564C] dark:text-[#A8BBA7]">
+              Live open-source contributions, repositories, and algorithmic problem-solving progress.
+            </p>
+          </div>
+
+          <div className="flex items-center flex-wrap gap-2">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-[#182119] border border-[#B8CFB3]/40 dark:border-[#2B3A2C] text-[11px] font-mono text-[#4A564C] dark:text-[#A8BBA7]">
+              <span className={`w-2 h-2 rounded-full ${syncing ? 'bg-amber-400 animate-pulse' : isLive ? 'bg-[#4D684B] dark:bg-[#4FE071]' : 'bg-[#84A282]'}`}></span>
+              <span>{syncing ? 'Syncing live stats...' : isLive ? 'Live API synced' : 'Verified snapshot'}</span>
+            </span>
+          </div>
+        </div>
+
+        {/* Row 1: Paired GitHub + LeetCode Summary Cards */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 mb-4 sm:mb-6">
+
+          {/* GitHub Card */}
+          <div className="lg:col-span-6 bg-white dark:bg-[#182119] border border-[#B8CFB3]/35 dark:border-[#2B3A2C] rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-sm flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between gap-3 pb-3.5 border-b border-[#B8CFB3]/25 dark:border-[#273529] mb-4">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-9 h-9 rounded-xl bg-[#FEFAF3] dark:bg-[#131A14] border border-[#B8CFB3]/40 dark:border-[#2D3C2F] flex items-center justify-center text-[#1C241E] dark:text-[#F2F6F2] shrink-0">
+                    <i className="fab fa-github text-lg"></i>
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="font-serif text-lg sm:text-xl font-medium text-[#1C241E] dark:text-[#F2F6F2] leading-tight">
+                      GitHub
+                    </h3>
+                    <span className="font-mono text-xs text-[#526054] dark:text-[#8E9F90] block truncate">
+                      @{github.username}
+                    </span>
+                  </div>
+                </div>
+
+                <a
+                  href={GITHUB_PROFILE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#FEFAF3] dark:bg-[#131A14] border border-[#B8CFB3]/40 dark:border-[#2D3C2F] text-[#4A564C] dark:text-[#DCE8DB] hover:border-[#84A282] hover:text-[#1C241E] dark:hover:text-white transition-colors shrink-0"
+                >
+                  <span>Profile</span>
+                  <i className="fas fa-arrow-up-right-from-square text-[10px]"></i>
+                </a>
+              </div>
+
+              {/* 4 Key GitHub Metrics */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4">
+                <div className="rounded-xl bg-[#FEFAF3] dark:bg-[#131A14] border border-[#B8CFB3]/30 dark:border-[#243226] px-3 py-2.5">
+                  <div className="font-serif text-xl font-semibold text-[#4D684B] dark:text-[#A3C49D]">
+                    {github.totalContributions}
+                  </div>
+                  <div className="text-[11px] font-medium text-[#526054] dark:text-[#8E9F90]">Yearly Contribs</div>
+                </div>
+                <div className="rounded-xl bg-[#FEFAF3] dark:bg-[#131A14] border border-[#B8CFB3]/30 dark:border-[#243226] px-3 py-2.5">
+                  <div className="font-serif text-xl font-semibold text-[#1C241E] dark:text-[#F2F6F2]">
+                    {github.publicRepos}
+                  </div>
+                  <div className="text-[11px] font-medium text-[#526054] dark:text-[#8E9F90]">Public Repos</div>
+                </div>
+                <div className="rounded-xl bg-[#FEFAF3] dark:bg-[#131A14] border border-[#B8CFB3]/30 dark:border-[#243226] px-3 py-2.5">
+                  <div className="font-serif text-xl font-semibold text-[#1C241E] dark:text-[#F2F6F2]">
+                    {github.totalStars}
+                  </div>
+                  <div className="text-[11px] font-medium text-[#526054] dark:text-[#8E9F90]">Total Stars</div>
+                </div>
+                <div className="rounded-xl bg-[#FEFAF3] dark:bg-[#131A14] border border-[#B8CFB3]/30 dark:border-[#243226] px-3 py-2.5">
+                  <div className="font-serif text-xl font-semibold text-[#1C241E] dark:text-[#F2F6F2]">
+                    {github.activeDays}
+                  </div>
+                  <div className="text-[11px] font-medium text-[#526054] dark:text-[#8E9F90]">Active Days</div>
+                </div>
+              </div>
+
+              {/* Language Mix Bar */}
+              <div className="mb-4">
+                <div className="flex items-center justify-between text-xs mb-1.5">
+                  <span className="font-mono text-[11px] uppercase tracking-wider font-semibold text-[#4D684B] dark:text-[#A3C49D]">
+                    Repository Languages
+                  </span>
+                  <span className="font-mono text-[11px] text-[#526054] dark:text-[#8E9F90]">
+                    {github.languages.length} stacks
+                  </span>
+                </div>
+                <div className="h-2 w-full rounded-full overflow-hidden flex gap-[2px] bg-[#E7ECE4] dark:bg-[#222E24] mb-2">
+                  {github.languages.map((lang) => (
+                    <div
+                      key={lang.name}
+                      title={`${lang.name}: ${lang.percent}%`}
+                      style={{ width: `${lang.exactPercent ?? lang.percent}%`, backgroundColor: lang.color }}
+                      className="h-full first:rounded-l-full last:rounded-r-full"
+                    />
+                  ))}
+                </div>
+                <div className="flex flex-wrap gap-x-3 gap-y-1">
+                  {github.languages.slice(0, 5).map((lang) => (
+                    <span key={lang.name} className="inline-flex items-center gap-1.5 text-[11px] text-[#4A564C] dark:text-[#A8BBA7]">
+                      <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: lang.color }}></span>
+                      <span>{lang.name}</span>
+                      <span className="font-mono text-[10px] text-[#526054] dark:text-[#8E9F90]">{lang.percent}%</span>
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Recently Active Repositories Footer */}
+            <div className="pt-3 border-t border-[#B8CFB3]/25 dark:border-[#273529]">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-[#526054] dark:text-[#8E9F90] block mb-2">
+                Recently Active Repositories
+              </span>
+              <div className="flex flex-wrap gap-1.5">
+                {github.recentRepos.map((repo) => (
+                  <a
+                    key={repo.name}
+                    href={repo.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#FEFAF3] dark:bg-[#131A14] border border-[#B8CFB3]/35 dark:border-[#273529] hover:border-[#84A282] text-xs text-[#1C241E] dark:text-[#E8F0E7] transition-colors"
+                  >
+                    <i className="fas fa-code-branch text-[10px] text-[#4D684B] dark:text-[#A3C49D]"></i>
+                    <span className="font-medium">{repo.name}</span>
+                    {repo.language && (
+                      <span className="font-mono text-[10px] text-[#526054] dark:text-[#8E9F90]">· {repo.language}</span>
+                    )}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* LeetCode Card (Solved Gauge + Easy/Med/Hard, Badges Excluded) */}
+          <div className="lg:col-span-6 bg-white dark:bg-[#182119] border border-[#B8CFB3]/35 dark:border-[#2B3A2C] rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-sm flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between gap-3 pb-3.5 border-b border-[#B8CFB3]/25 dark:border-[#273529] mb-4">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-9 h-9 rounded-xl bg-[#FEFAF3] dark:bg-[#131A14] border border-[#B8CFB3]/40 dark:border-[#2D3C2F] flex items-center justify-center text-[#1C241E] dark:text-[#F2F6F2] shrink-0">
+                    <LeetCodeMark className="w-5 h-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="font-serif text-lg sm:text-xl font-medium text-[#1C241E] dark:text-[#F2F6F2] leading-tight">
+                      LeetCode
+                    </h3>
+                    <span className="font-mono text-xs text-[#526054] dark:text-[#8E9F90] block truncate">
+                      @{leetcode.username}
+                    </span>
+                  </div>
+                </div>
+
+                <a
+                  href={LEETCODE_PROFILE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#FEFAF3] dark:bg-[#131A14] border border-[#B8CFB3]/40 dark:border-[#2D3C2F] text-[#4A564C] dark:text-[#DCE8DB] hover:border-[#84A282] hover:text-[#1C241E] dark:hover:text-white transition-colors shrink-0"
+                >
+                  <span>Profile</span>
+                  <i className="fas fa-arrow-up-right-from-square text-[10px]"></i>
+                </a>
+              </div>
+
+              <LeetCodeSolvedWidget leetcode={leetcode} isDark={isDark} />
+            </div>
+
+            {/* Subtle Footer: Language & Latest Accepted */}
+            <div className="pt-3 mt-4 border-t border-[#B8CFB3]/25 dark:border-[#273529] flex items-center justify-between flex-wrap gap-2 text-xs text-[#526054] dark:text-[#8E9F90]">
+              <span className="inline-flex items-center gap-1.5">
+                <i className="fas fa-terminal text-[10px] text-[#4D684B] dark:text-[#A3C49D]"></i>
+                <span>Primary: <strong className="font-semibold text-[#1C241E] dark:text-[#F2F6F2]">{leetcode.primaryLanguage}</strong></span>
+              </span>
+
+              {leetcode.recentAccepted && leetcode.recentAccepted.length > 0 && (
+                <a
+                  href={`https://leetcode.com/problems/${leetcode.recentAccepted[0].slug}/`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 hover:text-[#4D684B] dark:hover:text-[#A3C49D] transition-colors truncate max-w-full"
+                >
+                  <i className="fas fa-circle-check text-[10px] text-[#0D9488] dark:text-[#2DD4BF]"></i>
+                  <span className="truncate">Latest: {leetcode.recentAccepted[0].title}</span>
+                </a>
+              )}
+            </div>
+          </div>
+
+        </div>
+
+        {/* Row 2: Unified Yearly Heatmaps (GitHub Contributions + LeetCode Submissions) */}
+        <div className="bg-white dark:bg-[#182119] border border-[#B8CFB3]/35 dark:border-[#2B3A2C] rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-sm space-y-6">
+          <ActivityHeatmap
+            platformLabel="GitHub"
+            totalCount={github.totalContributions}
+            unitSingular="contribution"
+            unitPlural="contributions"
+            activeDays={github.activeDays}
+            maxStreak={github.maxStreak}
+            streakLabel="All-time max streak"
+            days={github.contributions}
+            isDark={isDark}
+          />
+
+          <div className="border-t border-[#B8CFB3]/25 dark:border-[#273529]"></div>
+
+          <ActivityHeatmap
+            platformLabel="LeetCode"
+            totalCount={leetcode.totalSubmissions}
+            unitSingular="submission"
+            unitPlural="submissions"
+            activeDays={leetcode.activeDays}
+            maxStreak={leetcode.maxStreak}
+            streakLabel="All-time max streak"
+            days={leetcode.days}
+            isDark={isDark}
+          />
+        </div>
+
+      </div>
+    </section>
+  );
+}
+
+// ==========================================================================
 // Experience & Journey Timeline (Accurate: Nexhack Top 15, Dextrix Top 6)
 // ==========================================================================
 function Experience() {
@@ -767,7 +1383,7 @@ function Experience() {
   ];
 
   return (
-    <section id="experience" className="py-6 sm:py-10 md:py-16 border-b border-[#B8CFB3]/25 dark:border-[#273529] transition-colors">
+    <section id="experience" className="py-6 sm:py-10 md:py-16 bg-white/40 dark:bg-[#161D17]/40 border-b border-[#B8CFB3]/25 dark:border-[#273529] transition-colors">
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
         
         <div className="mb-4 sm:mb-8">
@@ -989,7 +1605,7 @@ function Contact() {
 
               <div className="pt-1">
                 <span className="font-mono text-xs text-[#526054] dark:text-[#8E9F90] uppercase block mb-2">Profiles</span>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                   <a 
                     href="https://linkedin.com/in/kanan-jain-762785298" 
                     target="_blank" 
@@ -1007,6 +1623,15 @@ function Contact() {
                   >
                     <i className="fab fa-github"></i>
                     <span>GitHub</span>
+                  </a>
+                  <a 
+                    href="https://leetcode.com/u/05737hK6SI/" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="px-3 py-1.5 rounded-full bg-[#FEFAF3] dark:bg-[#131A14] border border-[#B8CFB3]/40 dark:border-[#273529] text-xs font-semibold text-[#1C241E] dark:text-[#F2F6F2] hover:border-[#84A282] transition-colors flex items-center gap-1.5"
+                  >
+                    <LeetCodeMark className="w-3.5 h-3.5" />
+                    <span>LeetCode</span>
                   </a>
                 </div>
               </div>
@@ -1181,6 +1806,7 @@ function App() {
         <About />
         <Projects />
         <Skills />
+        <CodingActivity isDark={isDark} />
         <Experience />
         <Contact />
       </main>
