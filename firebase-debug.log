@@ -1,0 +1,31 @@
+[debug] [2026-12-27T09:17:18.670Z] ----------------------------------------------------------------------
+[debug] [2026-12-27T09:17:18.673Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\Harshit\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js deploy --only hosting
+[debug] [2026-12-27T09:17:18.673Z] CLI Version:   15.15.0
+[debug] [2026-12-27T09:17:18.673Z] Platform:      win32
+[debug] [2026-12-27T09:17:18.673Z] Node Version:  v24.11.1
+[debug] [2026-12-27T09:17:18.673Z] Time:          Sun Dec 27 2026 14:47:18 GMT+0530 (India Standard Time)
+[debug] [2026-12-27T09:17:18.673Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-12-27T09:17:20.893Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-12-27T09:17:20.893Z] > authorizing via signed-in user (kananjn45@gmail.com)
+[debug] [2026-12-27T09:17:20.893Z] [iam] checking project kanan-at-work for permissions ["firebase.projects.get","firebasehosting.sites.update"]
+[debug] [2026-12-27T09:17:20.897Z] Checked if tokens are valid: true, expires at: 1798364956362
+[debug] [2026-12-27T09:17:20.897Z] Checked if tokens are valid: true, expires at: 1798364956362
+[debug] [2026-12-27T09:17:20.898Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/kanan-at-work:testIamPermissions [none]
+[debug] [2026-12-27T09:17:20.899Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/kanan-at-work:testIamPermissions  x-goog-user-project=kanan-at-work
+[debug] [2026-12-27T09:17:20.899Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/kanan-at-work:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-12-27T09:17:22.423Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/kanan-at-work:testIamPermissions 200
+[debug] [2026-12-27T09:17:22.423Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/kanan-at-work:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-12-27T09:17:22.424Z] Checked if tokens are valid: true, expires at: 1798364956362
+[debug] [2026-12-27T09:17:22.424Z] Checked if tokens are valid: true, expires at: 1798364956362
+[debug] [2026-12-27T09:17:22.424Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/kanan-at-work [none]
+[debug] [2026-12-27T09:17:22.994Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/kanan-at-work 200
+[debug] [2026-12-27T09:17:22.994Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/kanan-at-work {"projectId":"kanan-at-work","projectNumber":"525221350820","displayName":"Kanan-at-work","name":"projects/kanan-at-work","resources":{"hostingSite":"kanan-at-work"},"state":"ACTIVE","labels":{"firebase":"enabled"},"etag":"1_fe940e69-1af5-4f22-b4eb-16f07f547f72"}
+[info] 
+[info] === Deploying to 'kanan-at-work'...
+[info] 
+[info] i  deploying hosting 
+[debug] [2026-12-27T09:17:23.001Z] Checked if tokens are valid: true, expires at: 1798364956362
+[debug] [2026-12-27T09:17:23.001Z] Checked if tokens are valid: true, expires at: 1798364956362
+[debug] [2026-12-27T09:17:23.001Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/kanan-at-work/versions [none]
+[debug] [2026-12-27T09:17:23.001Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/kanan-at-work/versions {"status":"CREATED","labels":{"deployment-tool":"cli-firebase"}}

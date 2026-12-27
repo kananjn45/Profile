@@ -49,7 +49,7 @@ A modern personal portfolio built with React 18, Tailwind CSS, and Firebase. Des
 Portfolio/
 ├── assets/
 │   ├── favicon.ico
-│   ├── Kanan_Jain_Resume.pdf
+│   ├── Kanan_Jain_Resume_v2.pdf
 │   ├── orca-architecture.png
 │   ├── profile.png
 │   └── screen.png

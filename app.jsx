@@ -213,9 +213,9 @@ function Navbar({ isDark, setIsDark }) {
 
           {/* Resume PDF */}
           <a 
-            href="assets/Kanan_Jain_Resume.pdf" 
+            href="assets/Kanan_Jain_Resume_v2.pdf" 
             target="_blank" 
-            download="Kanan_Jain_Resume.pdf"
+            download="Kanan_Jain_Resume_v2.pdf"
             className="px-4 py-2 rounded-full border border-[#84A282] text-xs font-semibold text-[#1C241E] dark:text-[#F2F6F2] hover:bg-[#B8CFB3]/30 dark:hover:bg-[#1E281F] transition-all flex items-center gap-2"
           >
             <i className="fas fa-file-pdf"></i>
@@ -263,9 +263,9 @@ function Navbar({ isDark, setIsDark }) {
           <a href="#contact" onClick={() => setMobileMenuOpen(false)}>Contact</a>
           <div className="pt-2 flex flex-col gap-2">
             <a 
-              href="assets/Kanan_Jain_Resume.pdf" 
+              href="assets/Kanan_Jain_Resume_v2.pdf" 
               target="_blank" 
-              download="Kanan_Jain_Resume.pdf"
+              download="Kanan_Jain_Resume_v2.pdf"
               className="w-full text-center py-2.5 rounded-full border border-[#84A282] text-xs font-semibold"
             >
               <i className="fas fa-file-pdf mr-2"></i>Download Resume
@@ -321,9 +321,9 @@ function Hero({ isDark }) {
                 <i className="fas fa-arrow-down text-xs"></i>
               </a>
               <a 
-                href="assets/Kanan_Jain_Resume.pdf" 
+                href="assets/Kanan_Jain_Resume_v2.pdf" 
                 target="_blank" 
-                download="Kanan_Jain_Resume.pdf"
+                download="Kanan_Jain_Resume_v2.pdf"
                 className="px-4 py-2.5 sm:px-5 sm:py-3 rounded-full border border-[#B8CFB3] dark:border-[#354637] text-[#1C241E] dark:text-[#F2F6F2] font-medium text-xs sm:text-sm hover:bg-[#FEFAF3] dark:hover:bg-[#1A231C] transition-all flex items-center gap-2"
               >
                 <i className="fas fa-file-pdf text-xs"></i>
