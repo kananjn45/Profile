@@ -14,7 +14,7 @@ import {
   formatReadableDate,
   GITHUB_PROFILE_URL,
   LEETCODE_PROFILE_URL
-} from './coding-stats.js';
+} from './coding-stats.js?v=2.3';
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
 import { getFirestore, collection, addDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
 
@@ -152,7 +152,7 @@ function HeroParticles({ isDark }) {
 }
 
 // ==========================================================================
-// Top Announcement Strip (Updated: Projects, Freelance, Part-time, Internships)
+// Top Announcement Strip (Primary Target: Software / AI Internships)
 // ==========================================================================
 function AnnouncementStrip() {
   return (
@@ -160,7 +160,7 @@ function AnnouncementStrip() {
       <div className="max-w-6xl mx-auto flex items-center justify-between flex-wrap gap-2">
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-[#4D684B] dark:bg-[#A3C49D] animate-pulse"></span>
-          <span>Open for Projects &middot; Freelance &middot; Part-Time &middot; Internships</span>
+          <span>Open to Software / AI Internships</span>
         </div>
         <div className="flex items-center gap-2 text-[#4A564C] dark:text-[#A3B4A2]">
           <span>BCA Student at IITM</span>
@@ -189,12 +189,13 @@ function Navbar({ isDark, setIsDark }) {
         </a>
 
         {/* Desktop Links (Simple & Human) */}
-        <nav className="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium text-[#4A564C] dark:text-[#A8BBA7]">
+        <nav className="hidden md:flex items-center gap-5 lg:gap-7 text-sm font-medium text-[#4A564C] dark:text-[#A8BBA7]">
           <a href="#about" className="hover:text-[#4D684B] dark:hover:text-[#F2F6F2] transition-colors">About</a>
           <a href="#projects" className="hover:text-[#4D684B] dark:hover:text-[#F2F6F2] transition-colors">Projects</a>
           <a href="#skills" className="hover:text-[#4D684B] dark:hover:text-[#F2F6F2] transition-colors">Skills</a>
           <a href="#activity" className="hover:text-[#4D684B] dark:hover:text-[#F2F6F2] transition-colors">Activity</a>
           <a href="#experience" className="hover:text-[#4D684B] dark:hover:text-[#F2F6F2] transition-colors">Experience</a>
+          <a href="#education" className="hover:text-[#4D684B] dark:hover:text-[#F2F6F2] transition-colors">Education</a>
           <a href="#contact" className="hover:text-[#4D684B] dark:hover:text-[#F2F6F2] transition-colors">Contact</a>
         </nav>
 
@@ -257,12 +258,14 @@ function Navbar({ isDark, setIsDark }) {
           <a href="#skills" onClick={() => setMobileMenuOpen(false)}>Skills</a>
           <a href="#activity" onClick={() => setMobileMenuOpen(false)}>Activity</a>
           <a href="#experience" onClick={() => setMobileMenuOpen(false)}>Experience</a>
+          <a href="#education" onClick={() => setMobileMenuOpen(false)}>Education</a>
+          <a href="#certifications" onClick={() => setMobileMenuOpen(false)}>Certifications</a>
           <a href="#contact" onClick={() => setMobileMenuOpen(false)}>Contact</a>
           <div className="pt-2 flex flex-col gap-2">
             <a 
               href="assets/Kanan_Jain_Resume.pdf" 
               target="_blank" 
-              download
+              download="Kanan_Jain_Resume.pdf"
               className="w-full text-center py-2.5 rounded-full border border-[#84A282] text-xs font-semibold"
             >
               <i className="fas fa-file-pdf mr-2"></i>Download Resume
@@ -298,15 +301,15 @@ function Hero({ isDark }) {
           <div className="lg:col-span-7 flex flex-col items-start">
             
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F6E2E9] dark:bg-[#202C21] border border-[#F6E2E9] dark:border-[#2B3A2C] text-xs font-semibold text-[#4D684B] dark:text-[#A3C49D] uppercase tracking-wider mb-2.5 sm:mb-4">
-              <span>Developer & Creative Problem Solver</span>
+              <span>Practical AI &middot; Accessible Web &amp; Mobile Apps</span>
             </div>
 
-            <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl text-[#1C241E] dark:text-[#F2F6F2] font-normal leading-tight tracking-tight mb-2.5 sm:mb-4">
-              Building thoughtful web apps, accessible tools, and practical AI.
+            <h1 className="font-serif text-3xl sm:text-5xl lg:text-[3.25rem] text-[#1C241E] dark:text-[#F2F6F2] font-normal leading-tight tracking-tight mb-2.5 sm:mb-4">
+              BCA Student &amp; Developer building practical AI and accessible web/mobile apps.
             </h1>
 
-            <p className="text-sm sm:text-lg text-[#4A564C] dark:text-[#A8BBA7] leading-relaxed mb-4 sm:mb-6 max-w-xl">
-              Hi, I am Kanan. I am a software developer and BCA student based in Delhi. I love building clean, helpful software — whether that is offline tools for emergency safety, smart voice assistants for local merchants, or accessible learning apps. Open for exciting projects, freelance work, and engineering roles.
+            <p className="text-sm sm:text-base text-[#4A564C] dark:text-[#A8BBA7] leading-relaxed mb-4 sm:mb-6 max-w-xl">
+              BCA student and developer building practical AI and accessible web/mobile applications in Python, JavaScript, React and Flutter, focusing on offline-first tools for low-connectivity users. Led Team BitVerse 404 on ORCA-Intel (Smart India Hackathon 2026 Nominee, ISRO challenge); Top 6 at Dextrix, Top 15 at Nexhack. Built LegalMind AI on the CUAD dataset (510 contracts, 41 clause categories). Seeking a software / AI internship.
             </p>
 
             <div className="flex flex-wrap items-center gap-2.5 sm:gap-3.5 mb-4 sm:mb-6">
@@ -320,7 +323,7 @@ function Hero({ isDark }) {
               <a 
                 href="assets/Kanan_Jain_Resume.pdf" 
                 target="_blank" 
-                download
+                download="Kanan_Jain_Resume.pdf"
                 className="px-4 py-2.5 sm:px-5 sm:py-3 rounded-full border border-[#B8CFB3] dark:border-[#354637] text-[#1C241E] dark:text-[#F2F6F2] font-medium text-xs sm:text-sm hover:bg-[#FEFAF3] dark:hover:bg-[#1A231C] transition-all flex items-center gap-2"
               >
                 <i className="fas fa-file-pdf text-xs"></i>
@@ -408,14 +411,18 @@ function About() {
             </h2>
             <div className="space-y-3 text-[#4A564C] dark:text-[#A8BBA7] text-sm sm:text-base leading-relaxed">
               <p>
-                My path into technology started with a simple belief: good software should make everyday life easier, not more complicated. As a woman studying computer applications at IITM Delhi, I enjoy exploring the balance between clean frontend interfaces, responsive full-stack backends, and practical machine learning.
+                My path into technology started with a simple belief: good software should make everyday life easier, not more complicated. As a BCA student at IITM Delhi, I enjoy working at the intersection of clean frontend interfaces, responsive web/mobile applications, and practical AI and data pipelines.
               </p>
               <p>
-                From leading our student team on national challenges to building offline tools that work with zero internet, I believe the best code comes from understanding real people first. I am always excited to take on challenging projects, collaborate with teams, and build software that matters.
+                From leading Team BitVerse 404 on ORCA-Intel (Smart India Hackathon 2026 Nominee for ISRO&apos;s coastal-safety challenge) to building offline tools that run with zero internet, I focus on understanding real human constraints first and shipping software that works reliably in low-connectivity environments.
               </p>
             </div>
 
             <div className="flex flex-wrap gap-2 mt-4 sm:mt-6">
+              <span className="px-3 py-1.5 rounded-full bg-[#FEFAF3] dark:bg-[#1E281F] border border-[#B8CFB3]/40 dark:border-[#2D3C2F] text-xs font-medium text-[#1C241E] dark:text-[#E8F0E7] flex items-center gap-1.5">
+                <i className="fas fa-award text-[#84A282]"></i>
+                <span>SIH 2026 Nominee &middot; Team Leader, BitVerse 404</span>
+              </span>
               <span className="px-3 py-1.5 rounded-full bg-[#FEFAF3] dark:bg-[#1E281F] border border-[#B8CFB3]/40 dark:border-[#2D3C2F] text-xs font-medium text-[#1C241E] dark:text-[#E8F0E7] flex items-center gap-1.5">
                 <i className="fas fa-trophy text-[#84A282]"></i>
                 <span>Top 6 Dextrix & Top 15 Nexhack</span>
@@ -476,7 +483,7 @@ function About() {
 }
 
 // ==========================================================================
-// Projects Section (Accurately Credited, Leading with ORCA-Intel & Awaaz)
+// Projects Section — Exact Six Projects Ordered to Match Resume
 // ==========================================================================
 function Projects() {
   const primaryProjects = [
@@ -485,86 +492,92 @@ function Projects() {
       title: "ORCA-Intel — Safe Sea Navigation for Fishermen",
       badge: "Smart India Hackathon 2026 Nominee (ISRO)",
       category: "Lead Project & Maritime Safety",
-      lead: "Led our student team (BitVerse 404) to address ISRO's coastal safety challenge. Traditional satellite sea charts are difficult to read on small boats, and strong ocean currents can push fishermen across international borders. ORCA-Intel runs 100% offline on an Android phone, guiding them toward rich fishing zones and giving a proactive 15-minute advance alert before approaching boundary waters.",
+      lead: "Led the 6-student team BitVerse 404 on ISRO's coastal-safety challenge (SIH 2026 Nominee). ORCA-Intel runs 100% offline on an Android phone, guiding fishermen toward fishing zones and delivering a proactive 15-minute advance alert before approaching boundary waters.",
       highlights: [
-        { label: "100% Works Without Internet", text: "Downloads a compact 5.8 MB pack at the harbor so maps and sirens work anywhere in deep sea." },
+        { label: "100% Works Without Internet", text: "Maps, sirens and spoken alerts run from a 5.8 MB harbour-downloaded pack with zero cellular data needed at sea." },
         { label: "Spoken Local Languages", text: "Speaks clear audio alerts in Hindi, Tamil, and Telugu so boat skippers stay focused." }
       ],
       metrics: [
         { num: "15 Mins", label: "Early Border Warning" },
-        { num: "20% - 30%", label: "Fuel Saved via Smart Routes" },
+        { num: "20–30%", label: "Designed to save 20–30% fuel" },
         { num: "Offline", label: "Zero Cellular Data Required" }
       ],
       tags: ["Flutter", "Python", "FastAPI", "SQLite", "Bhashini Voice AI"],
-      github: "https://github.com/kananjn45/ORCA-Intel"
+      github: "https://github.com/kananjn45/Orca-Intel"
+    },
+    {
+      id: "legalmind",
+      title: "LegalMind AI — Legal Contract Intelligence & Clause Risk Analysis",
+      badge: "CUAD Dataset Capstone",
+      category: "Applied AI & NLP",
+      lead: "Clause classifier for 41 contractual categories on the CUAD dataset (510 contracts) using TF-IDF with Logistic Regression, plus a rule-based JSON risk engine flagging uncapped damages and one-sided termination clauses. Benchmarked a Keras ANN against classical models; shipped an interactive Streamlit app and a 4-page Power BI dashboard with DAX measures for clause distribution and risk heatmaps.",
+      highlights: [
+        { label: "Rule-Based JSON Risk Engine", text: "Flags uncapped damages and one-sided termination clauses automatically across commercial agreements." },
+        { label: "Streamlit & 4-Page Power BI", text: "Shipped an interactive Streamlit app alongside a 4-page Power BI dashboard with DAX measures for clause distribution and risk heatmaps." }
+      ],
+      metrics: [
+        { num: "510", label: "Contracts (CUAD Dataset)" },
+        { num: "41", label: "Clause Categories" },
+        { num: "TF-IDF + Keras ANN", label: "Classifier & Benchmark" }
+      ],
+      tags: ["Python", "Scikit-learn", "Keras", "Streamlit", "Power BI"],
+      github: "https://github.com/kananjn45/LegalMindAI"
     },
     {
       id: "awaaz",
       title: "Awaaz Mobile — Real-Time Sign Language Translator",
       badge: "Top 6 Finalist, Dextrix Hackathon (Feb 2026)",
       category: "Mobile & Accessibility",
-      lead: "Built during Dextrix Hackathon to bridge communication for deaf and hard-of-hearing individuals. Awaaz captures Indian Sign Language hand gestures directly through the phone camera and translates them into spoken voice and clear on-screen text in real time, running completely on-device without needing internet.",
+      lead: "Built during Dextrix Hackathon (Feb 2026) to bridge communication for deaf and hard-of-hearing individuals. Awaaz Mobile converts Indian Sign Language gestures directly from the phone camera into spoken voice and on-screen text in real time, running completely on-device without needing internet.",
       highlights: [
-        { label: "Real-Time Hand Tracking", text: "Tracks 21 distinct hand landmarks using MediaPipe to understand signs with zero cloud lag." },
-        { label: "Completely Offline", text: "Lightweight on-device neural network that works in remote places with zero connectivity." }
+        { label: "Real-Time Hand Tracking", text: "Tracks 21 hand landmarks with MediaPipe to translate signs with zero cloud lag." },
+        { label: "Completely Offline", text: "Runs a lightweight on-device neural network fully offline without any internet connection." }
       ],
       metrics: [
-        { num: "Top 6", label: "Dextrix Hackathon Sprint" },
-        { num: "21 Points", label: "Real-Time Hand Tracking" },
+        { num: "Top 6", label: "Dextrix Hackathon (Feb 2026)" },
+        { num: "21 Points", label: "MediaPipe Hand Tracking" },
         { num: "Zero Lag", label: "On-Device Offline Inference" }
       ],
       tags: ["Flutter", "MediaPipe", "TensorFlow Lite", "Python", "Chaquopy"],
-      github: "https://github.com/kananjn45"
+      github: null
+    }
+  ];
+
+  const secondaryProjects = [
+    {
+      id: "raksha",
+      title: "Raksha — Zero-Internet Emergency Mesh Network",
+      badge: "Top 15 Finalist, Nexhack (Sep 2026)",
+      category: "Emergency & Safety",
+      desc: "Built for disaster areas and cellular dead-zones. Uses Bluetooth Low Energy (BLE 5.0) and Wi-Fi Direct to relay encrypted 1-tap SOS distress signals device-to-device in a chain without mobile networks.",
+      metrics: "BLE 5.0 + Wi-Fi Direct · AES-256 encrypted mesh",
+      tags: ["Android", "BLE 5.0", "Wi-Fi Direct", "AES-256", "Offline Mesh"],
+      github: null
     },
     {
       id: "setu",
       title: "SETU — Smart Soundbox Assistant for Retailers",
       badge: "Paytm Build for India Hackathon",
       category: "Retail Voice Assistant",
-      lead: "When a customer scans a shop's QR code to pay but the soundbox stays silent or lags, the counter stalls. SETU lets the shopkeeper simply ask aloud in their mother tongue ('Setu, did 500 arrive?') and verifies the bank records in seconds so shopkeepers do not have to guess or call customer support.",
-      highlights: [
-        { label: "Fast Spoken Confirmation", text: "Speaks the verified status and last digits of the payment in under 3 seconds in Hindi, Tamil, or Telugu." },
-        { label: "Fake Payment Protection", text: "Scans payment screenshots to catch fake spoof apps and guarantees chimes only play on real credits." }
-      ],
-      metrics: [
-        { num: "< 45s", label: "Full Dispute Resolution" },
-        { num: "< 3s", label: "Voice Reply at Counter" },
-        { num: "3 Languages", label: "Hindi, Tamil & Telugu" }
-      ],
+      desc: "Retailer voice assistant verifying QR payments aloud in Hindi, Tamil, and Telugu in under 3 seconds, with fake-screenshot detection and bank record checks for fast dispute resolution.",
+      metrics: "< 45s resolution · < 3s voice reply · 3 languages",
       tags: ["Python", "Sarvam Voice AI", "FastAPI", "LangGraph", "Vision OCR"],
       github: "https://github.com/kananjn45/Setu-AI-Autonomous"
-    }
-  ];
-
-  const secondaryProjects = [
-    {
-      title: "Raksha — Zero-Internet Emergency Mesh Network",
-      badge: "Top 15 Finalist, Nexhack (Sept 2026)",
-      category: "Emergency & Safety",
-      desc: "Built for disaster areas and cell dead-zones. Uses Bluetooth Low Energy (BLE) and Wi-Fi Direct to create an automatic phone-to-phone chain, relaying encrypted 1-tap SOS distress alerts directly without mobile networks.",
-      tags: ["Android", "BLE 5.0", "Wi-Fi Direct", "AES-256", "Offline Mesh"],
-      github: "https://github.com/kananjn45"
     },
     {
-      title: "Cognify — Adaptive Learning Companion for Kids",
-      badge: "Matrix Hackathon (April 2026)",
-      category: "Education & Accessibility",
-      desc: "An adaptive web companion for children with developmental barriers. Notices signs of frustration through gentle camera tracking in real time, automatically slowing down lessons and softening colors to keep learning positive.",
-      tags: ["React.js", "Firebase", "OpenCV", "Python", "Vercel"],
-      github: "https://github.com/kananjn45/Cognify"
-    },
-    {
-      title: "BingeBuddy — Real-Time Watch Party",
-      badge: "Full-Stack Web App",
-      category: "Web & Real-Time",
-      desc: "A fun synchronized watch-party platform where friends can watch YouTube videos together with synchronized play, pause, and seek controls, plus host controls and a live room chat.",
-      tags: ["React.js", "JavaScript", "Node.js", "Socket.IO", "MongoDB"],
-      github: "https://github.com/kananjn45/BingeBuddy"
+      id: "climate",
+      title: "Climate Change ML & Data Analysis",
+      badge: "Regression & Classification Pipelines",
+      category: "Data Science & ML",
+      desc: "Dual regression and classification pipelines on 25 years of Indian climate data (10 states, 3,120 records).",
+      metrics: "R² ≈ 0.933 (regression) · 78.2% drought-classification accuracy",
+      tags: ["Python", "Pandas", "Scikit-learn", "Seaborn", "Matplotlib"],
+      github: "https://github.com/kananjn45/Climate-Change-ML-DA"
     }
   ];
 
   return (
-    <section id="projects" className="py-6 sm:py-10 md:py-16 border-b border-[#B8CFB3]/25 dark:border-[#273529] transition-colors">
+    <section id="projects" className="scroll-mt-16 sm:scroll-mt-20 py-6 sm:py-10 md:py-16 border-b border-[#B8CFB3]/25 dark:border-[#273529] transition-colors">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         
         <div className="max-w-2xl mb-4 sm:mb-8">
@@ -573,11 +586,11 @@ function Projects() {
             Projects Built with Purpose
           </h2>
           <p className="text-xs sm:text-base text-[#4A564C] dark:text-[#A8BBA7]">
-            Here is a selection of projects showing how I combine frontend polish, practical AI, and real-world usefulness.
+            Selected engineering and AI projects combining offline reliability, accessibility, and data-driven pipelines.
           </p>
         </div>
 
-        {/* Featured Flagship Case Studies */}
+        {/* Featured Full Project Cards (1: ORCA-Intel, 2: LegalMind AI, 3: Awaaz Mobile) */}
         <div className="space-y-4 sm:space-y-6 md:space-y-8 mb-5 sm:mb-8">
           {primaryProjects.map((p) => (
             <article 
@@ -589,15 +602,17 @@ function Projects() {
                   <span className="font-mono text-[11px] sm:text-xs font-semibold uppercase text-[#4D684B] dark:text-[#A3C49D]">{p.category}</span>
                   <span className="px-2.5 py-0.5 rounded-full bg-[#F6E2E9] dark:bg-[#223023] text-[11px] sm:text-xs font-medium text-[#1C241E] dark:text-[#DCE8DB]">{p.badge}</span>
                 </div>
-                <a 
-                  href={p.github} 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#FEFAF3] dark:bg-[#1E281F] border border-[#B8CFB3]/40 dark:border-[#324334] text-[#4A564C] dark:text-[#DCE8DB] hover:text-[#1C241E] transition-colors"
-                >
-                  <i className="fab fa-github"></i>
-                  <span>GitHub</span>
-                </a>
+                {p.github && (
+                  <a 
+                    href={p.github} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#FEFAF3] dark:bg-[#1E281F] border border-[#B8CFB3]/40 dark:border-[#324334] text-[#4A564C] dark:text-[#DCE8DB] hover:text-[#1C241E] transition-colors"
+                  >
+                    <i className="fab fa-github"></i>
+                    <span>GitHub</span>
+                  </a>
+                )}
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start">
@@ -642,23 +657,35 @@ function Projects() {
           ))}
         </div>
 
-        {/* 3 Secondary Cards (Raksha, Cognify, BingeBuddy) */}
+        {/* 3 Secondary Cards (4: Raksha, 5: SETU, 6: Climate Change ML & Data Analysis) */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-5">
-          {secondaryProjects.map((sp, idx) => (
+          {secondaryProjects.map((sp) => (
             <div 
-              key={idx}
+              key={sp.id}
               className="bg-white dark:bg-[#182119] border border-[#B8CFB3]/35 dark:border-[#2B3A2C] rounded-2xl p-4 sm:p-5 flex flex-col justify-between shadow-sm hover:shadow transition-shadow"
             >
               <div>
                 <div className="flex items-center justify-between mb-1">
                   <span className="font-mono text-[11px] font-semibold uppercase text-[#4D684B] dark:text-[#A3C49D]">{sp.category}</span>
-                  <a href={sp.github} target="_blank" rel="noopener noreferrer" className="text-[#84A282] hover:text-[#4D684B]">
-                    <i className="fas fa-arrow-up-right-from-square text-xs"></i>
-                  </a>
+                  {sp.github && (
+                    <a
+                      href={sp.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${sp.title} on GitHub`}
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#4D684B] dark:text-[#A3C49D] hover:underline"
+                    >
+                      <i className="fab fa-github"></i>
+                      <span>GitHub</span>
+                    </a>
+                  )}
                 </div>
                 <div className="text-[11px] text-[#4D684B] dark:text-[#A3C49D] font-medium mb-1">{sp.badge}</div>
                 <h4 className="font-serif text-base sm:text-lg font-medium text-[#1C241E] dark:text-[#F2F6F2] mb-1">{sp.title}</h4>
-                <p className="text-xs text-[#526054] dark:text-[#95A796] leading-relaxed mb-3">{sp.desc}</p>
+                <p className="text-xs text-[#526054] dark:text-[#95A796] leading-relaxed mb-2">{sp.desc}</p>
+                {sp.metrics && (
+                  <p className="font-mono text-[11px] font-medium text-[#4D684B] dark:text-[#A3C49D] mb-3">{sp.metrics}</p>
+                )}
               </div>
               <div className="flex flex-wrap gap-1 pt-2.5 border-t border-[#B8CFB3]/20 dark:border-[#243226]">
                 {sp.tags.map((t, i) => (
@@ -677,14 +704,14 @@ function Projects() {
 }
 
 // ==========================================================================
-// Skills Section (Pure JavaScript ES6+ & Clean Tech Stack)
+// Skills Section (Concise Paired Tech Stack Synced with Resume)
 // ==========================================================================
 function Skills() {
   const groups = [
     { title: "Languages", items: ["Python", "JavaScript (ES6+)", "Dart", "SQL", "HTML5 & CSS3"] },
-    { title: "Frontend & Mobile", items: ["React.js & Vite", "Flutter (Mobile)", "Tailwind CSS", "Bootstrap 5", "Responsive Web Design", "Web Accessibility (WCAG)"] },
-    { title: "AI & Data", items: ["Scikit-learn (ML)", "TensorFlow & Keras", "OpenCV (Computer Vision)", "MediaPipe", "Pandas & NumPy", "Power BI & DAX"] },
-    { title: "Backend & Tools", items: ["Firebase (Auth & Firestore)", "Node.js & Express", "FastAPI", "WebSockets (Socket.IO)", "Git & GitHub Workflows", "Vercel & Netlify"] }
+    { title: "Frontend & Mobile", items: ["React.js & Vite", "Flutter (Mobile)", "Tailwind CSS", "Bootstrap 5", "Responsive Design & WCAG"] },
+    { title: "AI & Data", items: ["Scikit-learn & TF-IDF", "TensorFlow & Keras", "OpenCV & MediaPipe", "Pandas & NumPy", "Seaborn & Matplotlib", "Power BI & DAX"] },
+    { title: "Backend & Tools", items: ["FastAPI & Streamlit", "Node.js & Express", "Firebase", "Socket.IO", "Git & GitHub", "Vercel & Netlify"] }
   ];
 
   return (
@@ -763,17 +790,20 @@ function describeArc(cx, cy, r, startAngle, endAngle) {
 function LeetCodeSolvedWidget({ leetcode, isDark }) {
   const [hoveredDiff, setHoveredDiff] = useState(null);
 
-  const totalQ = Math.max(1, leetcode.totalQuestions || 4152);
+  const hasCatalogTotals = Boolean(
+    leetcode.totalQuestions && leetcode.totalEasy && leetcode.totalMedium && leetcode.totalHard
+  );
+  const totalQ = hasCatalogTotals ? leetcode.totalQuestions : 100;
   const totalGapDeg = 98; // Generous open bottom mouth so "0 Attempting" never touches arc tips
   const segGapDeg = 7;
   const totalSweep = 360 - totalGapDeg; // 262 deg
   const drawableSweep = totalSweep - segGapDeg * 2; // 248 deg
 
-  const easyShare = (leetcode.totalEasy || 982) / totalQ;
-  const medShare = (leetcode.totalMedium || 2166) / totalQ;
-  const hardShare = (leetcode.totalHard || 1004) / totalQ;
+  const easyShare = (hasCatalogTotals ? leetcode.totalEasy : 25) / totalQ;
+  const medShare = (hasCatalogTotals ? leetcode.totalMedium : 50) / totalQ;
+  const hardShare = (hasCatalogTotals ? leetcode.totalHard : 25) / totalQ;
 
-  const startDeg = 90 + totalGapDeg / 2; // 131 deg (bottom-left)
+  const startDeg = 90 + totalGapDeg / 2; // 139 deg (bottom-left)
   const easyStart = startDeg;
   const easyEnd = easyStart + easyShare * drawableSweep;
   const medStart = easyEnd + segGapDeg;
@@ -820,18 +850,25 @@ function LeetCodeSolvedWidget({ leetcode, isDark }) {
   const activeSegment = segments.find(s => s.key === hoveredDiff) || null;
   const centerValue = activeSegment ? activeSegment.solved : leetcode.totalSolved;
   const centerTotal = activeSegment ? activeSegment.total : leetcode.totalQuestions;
-  const centerPercent = activeSegment
-    ? `${((activeSegment.solved / Math.max(1, activeSegment.total)) * 100).toFixed(1)}%`
+  const centerPercent = activeSegment && activeSegment.total
+    ? `${((activeSegment.solved / activeSegment.total) * 100).toFixed(1)}%`
     : null;
 
   return (
     <div className="flex flex-col sm:flex-row items-center justify-between gap-4 sm:gap-5 my-auto py-1">
       {/* Multi-Segment Circular Gauge */}
       <div className="relative w-[160px] h-[160px] shrink-0 flex items-center justify-center">
-        <svg viewBox="0 0 160 160" className="w-full h-full overflow-visible" role="img" aria-label={`LeetCode solved: ${leetcode.totalSolved} out of ${leetcode.totalQuestions}`}>
+        <svg
+          viewBox="0 0 160 160"
+          className="w-full h-full overflow-visible"
+          role="img"
+          aria-label={`LeetCode solved: ${leetcode.totalSolved}${leetcode.totalQuestions ? ` out of ${leetcode.totalQuestions}` : ''}`}
+        >
           {segments.map(seg => {
             const span = seg.end - seg.start;
-            const ratio = Math.min(1, Math.max(0, seg.solved / Math.max(1, seg.total)));
+            const ratio = seg.total
+              ? Math.min(1, Math.max(0, seg.solved / seg.total))
+              : Math.min(1, Math.max(0, seg.solved / Math.max(1, leetcode.totalSolved || 1)));
             const activeSpan = seg.solved > 0 ? Math.max(0.6, ratio * span) : 0;
             const isDimmed = hoveredDiff && hoveredDiff !== seg.key;
 
@@ -869,14 +906,16 @@ function LeetCodeSolvedWidget({ leetcode, isDark }) {
             <span className="font-serif text-3xl font-semibold text-[#1C241E] dark:text-[#F2F6F2]">
               {centerValue}
             </span>
-            <span className="font-mono text-xs text-[#526054] dark:text-[#8E9F90]">
-              /{centerTotal}
-            </span>
+            {centerTotal ? (
+              <span className="font-mono text-xs text-[#526054] dark:text-[#8E9F90]">
+                /{centerTotal}
+              </span>
+            ) : null}
           </div>
           <div className="mt-1.5 flex items-center gap-1 text-xs font-medium text-[#4A564C] dark:text-[#A8BBA7]">
             {activeSegment ? (
               <span className={`font-semibold ${activeSegment.textClass}`}>
-                {activeSegment.label} ({centerPercent})
+                {activeSegment.label}{centerPercent ? ` (${centerPercent})` : ''}
               </span>
             ) : (
               <>
@@ -896,6 +935,9 @@ function LeetCodeSolvedWidget({ leetcode, isDark }) {
       <div className="w-full sm:flex-1 flex flex-col gap-2.5">
         {segments.map(seg => {
           const isHovered = hoveredDiff === seg.key;
+          const barPct = seg.total
+            ? Math.max(2.5, (seg.solved / seg.total) * 100)
+            : Math.max(6, (seg.solved / Math.max(1, leetcode.totalSolved || 1)) * 100);
           return (
             <div
               key={seg.key}
@@ -912,14 +954,16 @@ function LeetCodeSolvedWidget({ leetcode, isDark }) {
                 <span className={`text-xs font-semibold ${seg.textClass}`}>{seg.label}</span>
                 <div className="font-mono text-xs sm:text-sm font-semibold text-[#1C241E] dark:text-[#F2F6F2]">
                   {seg.solved}
-                  <span className="text-[11px] font-normal text-[#526054] dark:text-[#8E9F90]">/{seg.total}</span>
+                  {seg.total ? (
+                    <span className="text-[11px] font-normal text-[#526054] dark:text-[#8E9F90]">/{seg.total}</span>
+                  ) : null}
                 </div>
               </div>
               <div className="mt-1.5 h-1 w-full rounded-full bg-[#E7ECE4] dark:bg-[#222E24] overflow-hidden">
                 <div
                   className="h-full rounded-full transition-all duration-500"
                   style={{
-                    width: seg.solved > 0 ? `${Math.max(2.5, (seg.solved / Math.max(1, seg.total)) * 100)}%` : '0%',
+                    width: seg.solved > 0 ? `${barPct}%` : '0%',
                     backgroundColor: seg.color
                   }}
                 ></div>
@@ -1084,12 +1128,12 @@ function CodingActivity({ isDark }) {
     let cancelled = false;
     (async () => {
       try {
-        const fresh = await fetchCodingActivity(activity);
+        const fresh = await fetchCodingActivity();
         if (!cancelled) {
           setActivity(fresh);
         }
       } catch {
-        // Keep initial snapshot/cache seamlessly
+        // Leave live states null so stale numbers are never displayed
       } finally {
         if (!cancelled) setSyncing(false);
       }
@@ -1100,6 +1144,10 @@ function CodingActivity({ isDark }) {
   }, []);
 
   const { github, leetcode, isLive } = activity;
+  const showHeatmaps = Boolean(
+    (github && github.contributions && github.contributions.length > 0) ||
+    (leetcode && leetcode.days && leetcode.days.length > 0)
+  );
 
   return (
     <section id="activity" className="scroll-mt-16 sm:scroll-mt-20 py-6 sm:py-10 md:py-16 border-b border-[#B8CFB3]/25 dark:border-[#273529] transition-colors">
@@ -1109,10 +1157,10 @@ function CodingActivity({ isDark }) {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5 sm:mb-8">
           <div className="max-w-2xl">
             <span className="font-mono text-xs uppercase tracking-widest text-[#4D684B] dark:text-[#A3C49D] font-semibold">
-              Code & Consistency
+              Code &amp; Consistency
             </span>
             <h2 className="font-serif text-2xl sm:text-4xl text-[#1C241E] dark:text-[#F2F6F2] font-normal mt-1 mb-2">
-              GitHub & LeetCode Activity
+              GitHub &amp; LeetCode Activity
             </h2>
             <p className="text-xs sm:text-base text-[#4A564C] dark:text-[#A8BBA7]">
               Live open-source contributions, repositories, and algorithmic problem-solving progress.
@@ -1122,7 +1170,7 @@ function CodingActivity({ isDark }) {
           <div className="flex items-center flex-wrap gap-2">
             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-[#182119] border border-[#B8CFB3]/40 dark:border-[#2B3A2C] text-[11px] font-mono text-[#4A564C] dark:text-[#A8BBA7]">
               <span className={`w-2 h-2 rounded-full ${syncing ? 'bg-amber-400 animate-pulse' : isLive ? 'bg-[#4D684B] dark:bg-[#4FE071]' : 'bg-[#84A282]'}`}></span>
-              <span>{syncing ? 'Syncing live stats...' : isLive ? 'Live API synced' : 'Verified snapshot'}</span>
+              <span>{syncing ? 'Syncing live stats...' : isLive ? 'Live API synced' : 'Direct profile links'}</span>
             </span>
           </div>
         </div>
@@ -1143,7 +1191,7 @@ function CodingActivity({ isDark }) {
                       GitHub
                     </h3>
                     <span className="font-mono text-xs text-[#526054] dark:text-[#8E9F90] block truncate">
-                      @{github.username}
+                      @kananjn45
                     </span>
                   </div>
                 </div>
@@ -1159,92 +1207,121 @@ function CodingActivity({ isDark }) {
                 </a>
               </div>
 
-              {/* 4 Key GitHub Metrics */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4">
-                <div className="rounded-xl bg-[#FEFAF3] dark:bg-[#131A14] border border-[#B8CFB3]/30 dark:border-[#243226] px-3 py-2.5">
-                  <div className="font-serif text-xl font-semibold text-[#4D684B] dark:text-[#A3C49D]">
-                    {github.totalContributions}
+              {github ? (
+                <>
+                  {/* 4 Key Live GitHub Metrics */}
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4">
+                    {github.totalContributions !== null && (
+                      <div className="rounded-xl bg-[#FEFAF3] dark:bg-[#131A14] border border-[#B8CFB3]/30 dark:border-[#243226] px-3 py-2.5">
+                        <div className="font-serif text-xl font-semibold text-[#4D684B] dark:text-[#A3C49D]">
+                          {github.totalContributions}
+                        </div>
+                        <div className="text-[11px] font-medium text-[#526054] dark:text-[#8E9F90]">Yearly Contribs</div>
+                      </div>
+                    )}
+                    {github.publicRepos !== null && (
+                      <div className="rounded-xl bg-[#FEFAF3] dark:bg-[#131A14] border border-[#B8CFB3]/30 dark:border-[#243226] px-3 py-2.5">
+                        <div className="font-serif text-xl font-semibold text-[#1C241E] dark:text-[#F2F6F2]">
+                          {github.publicRepos}
+                        </div>
+                        <div className="text-[11px] font-medium text-[#526054] dark:text-[#8E9F90]">Public Repos</div>
+                      </div>
+                    )}
+                    {github.totalStars !== null && (
+                      <div className="rounded-xl bg-[#FEFAF3] dark:bg-[#131A14] border border-[#B8CFB3]/30 dark:border-[#243226] px-3 py-2.5">
+                        <div className="font-serif text-xl font-semibold text-[#1C241E] dark:text-[#F2F6F2]">
+                          {github.totalStars}
+                        </div>
+                        <div className="text-[11px] font-medium text-[#526054] dark:text-[#8E9F90]">Total Stars</div>
+                      </div>
+                    )}
+                    {github.activeDays !== null && (
+                      <div className="rounded-xl bg-[#FEFAF3] dark:bg-[#131A14] border border-[#B8CFB3]/30 dark:border-[#243226] px-3 py-2.5">
+                        <div className="font-serif text-xl font-semibold text-[#1C241E] dark:text-[#F2F6F2]">
+                          {github.activeDays}
+                        </div>
+                        <div className="text-[11px] font-medium text-[#526054] dark:text-[#8E9F90]">Active Days</div>
+                      </div>
+                    )}
                   </div>
-                  <div className="text-[11px] font-medium text-[#526054] dark:text-[#8E9F90]">Yearly Contribs</div>
-                </div>
-                <div className="rounded-xl bg-[#FEFAF3] dark:bg-[#131A14] border border-[#B8CFB3]/30 dark:border-[#243226] px-3 py-2.5">
-                  <div className="font-serif text-xl font-semibold text-[#1C241E] dark:text-[#F2F6F2]">
-                    {github.publicRepos}
-                  </div>
-                  <div className="text-[11px] font-medium text-[#526054] dark:text-[#8E9F90]">Public Repos</div>
-                </div>
-                <div className="rounded-xl bg-[#FEFAF3] dark:bg-[#131A14] border border-[#B8CFB3]/30 dark:border-[#243226] px-3 py-2.5">
-                  <div className="font-serif text-xl font-semibold text-[#1C241E] dark:text-[#F2F6F2]">
-                    {github.totalStars}
-                  </div>
-                  <div className="text-[11px] font-medium text-[#526054] dark:text-[#8E9F90]">Total Stars</div>
-                </div>
-                <div className="rounded-xl bg-[#FEFAF3] dark:bg-[#131A14] border border-[#B8CFB3]/30 dark:border-[#243226] px-3 py-2.5">
-                  <div className="font-serif text-xl font-semibold text-[#1C241E] dark:text-[#F2F6F2]">
-                    {github.activeDays}
-                  </div>
-                  <div className="text-[11px] font-medium text-[#526054] dark:text-[#8E9F90]">Active Days</div>
-                </div>
-              </div>
 
-              {/* Language Mix Bar */}
-              <div className="mb-4">
-                <div className="flex items-center justify-between text-xs mb-1.5">
-                  <span className="font-mono text-[11px] uppercase tracking-wider font-semibold text-[#4D684B] dark:text-[#A3C49D]">
-                    Repository Languages
-                  </span>
-                  <span className="font-mono text-[11px] text-[#526054] dark:text-[#8E9F90]">
-                    {github.languages.length} stacks
-                  </span>
+                  {/* Language Mix Bar — lists all repository languages summing to 100% */}
+                  {github.languages && github.languages.length > 0 && (
+                    <div className="mb-4">
+                      <div className="flex items-center justify-between text-xs mb-1.5">
+                        <span className="font-mono text-[11px] uppercase tracking-wider font-semibold text-[#4D684B] dark:text-[#A3C49D]">
+                          Repository Languages
+                        </span>
+                      </div>
+                      <div className="h-2 w-full rounded-full overflow-hidden flex gap-[2px] bg-[#E7ECE4] dark:bg-[#222E24] mb-2">
+                        {github.languages.map((lang) => (
+                          <div
+                            key={lang.name}
+                            title={`${lang.name}: ${lang.percent}%`}
+                            style={{ width: `${lang.exactPercent ?? lang.percent}%`, backgroundColor: lang.color }}
+                            className="h-full first:rounded-l-full last:rounded-r-full"
+                          />
+                        ))}
+                      </div>
+                      <div className="flex flex-wrap gap-x-3 gap-y-1">
+                        {github.languages.map((lang) => (
+                          <span key={lang.name} className="inline-flex items-center gap-1.5 text-[11px] text-[#4A564C] dark:text-[#A8BBA7]">
+                            <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: lang.color }}></span>
+                            <span>{lang.name}</span>
+                            <span className="font-mono text-[10px] text-[#526054] dark:text-[#8E9F90]">{lang.percent}%</span>
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </>
+              ) : syncing ? (
+                <div className="space-y-3 py-4 animate-pulse" aria-label="Loading live GitHub statistics">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    {[0, 1, 2, 3].map(i => (
+                      <div key={i} className="h-16 rounded-xl bg-[#FEFAF3] dark:bg-[#131A14] border border-[#B8CFB3]/30 dark:border-[#243226]"></div>
+                    ))}
+                  </div>
+                  <div className="h-12 rounded-xl bg-[#FEFAF3] dark:bg-[#131A14] border border-[#B8CFB3]/30 dark:border-[#243226]"></div>
                 </div>
-                <div className="h-2 w-full rounded-full overflow-hidden flex gap-[2px] bg-[#E7ECE4] dark:bg-[#222E24] mb-2">
-                  {github.languages.map((lang) => (
-                    <div
-                      key={lang.name}
-                      title={`${lang.name}: ${lang.percent}%`}
-                      style={{ width: `${lang.exactPercent ?? lang.percent}%`, backgroundColor: lang.color }}
-                      className="h-full first:rounded-l-full last:rounded-r-full"
-                    />
-                  ))}
+              ) : (
+                <div className="rounded-xl bg-[#FEFAF3] dark:bg-[#131A14] border border-[#B8CFB3]/30 dark:border-[#243226] p-4 text-xs text-[#526054] dark:text-[#8E9F90] my-2">
+                  Live GitHub statistics could not be loaded right now. View repositories and contribution activity directly on{' '}
+                  <a href={GITHUB_PROFILE_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#4D684B] dark:text-[#A3C49D] underline">
+                    github.com/kananjn45
+                  </a>.
                 </div>
-                <div className="flex flex-wrap gap-x-3 gap-y-1">
-                  {github.languages.slice(0, 5).map((lang) => (
-                    <span key={lang.name} className="inline-flex items-center gap-1.5 text-[11px] text-[#4A564C] dark:text-[#A8BBA7]">
-                      <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: lang.color }}></span>
-                      <span>{lang.name}</span>
-                      <span className="font-mono text-[10px] text-[#526054] dark:text-[#8E9F90]">{lang.percent}%</span>
-                    </span>
-                  ))}
-                </div>
-              </div>
+              )}
             </div>
 
             {/* Recently Active Repositories Footer */}
-            <div className="pt-3 border-t border-[#B8CFB3]/25 dark:border-[#273529]">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-[#526054] dark:text-[#8E9F90] block mb-2">
-                Recently Active Repositories
-              </span>
-              <div className="flex flex-wrap gap-1.5">
-                {github.recentRepos.map((repo) => (
-                  <a
-                    key={repo.name}
-                    href={repo.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#FEFAF3] dark:bg-[#131A14] border border-[#B8CFB3]/35 dark:border-[#273529] hover:border-[#84A282] text-xs text-[#1C241E] dark:text-[#E8F0E7] transition-colors"
-                  >
-                    <i className="fas fa-code-branch text-[10px] text-[#4D684B] dark:text-[#A3C49D]"></i>
-                    <span className="font-medium">{repo.name}</span>
-                    {repo.language && (
-                      <span className="font-mono text-[10px] text-[#526054] dark:text-[#8E9F90]">· {repo.language}</span>
-                    )}
-                  </a>
-                ))}
+            {github && github.recentRepos && github.recentRepos.length > 0 && (
+              <div className="pt-3 border-t border-[#B8CFB3]/25 dark:border-[#273529]">
+                <span className="font-mono text-[10px] uppercase tracking-wider text-[#526054] dark:text-[#8E9F90] block mb-2">
+                  Recently Active Repositories
+                </span>
+                <div className="flex flex-wrap gap-1.5">
+                  {github.recentRepos.map((repo) => (
+                    <a
+                      key={repo.name}
+                      href={repo.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#FEFAF3] dark:bg-[#131A14] border border-[#B8CFB3]/35 dark:border-[#273529] hover:border-[#84A282] text-xs text-[#1C241E] dark:text-[#E8F0E7] transition-colors"
+                    >
+                      <i className="fas fa-code-branch text-[10px] text-[#4D684B] dark:text-[#A3C49D]"></i>
+                      <span className="font-medium">{repo.name}</span>
+                      {repo.language && (
+                        <span className="font-mono text-[10px] text-[#526054] dark:text-[#8E9F90]">&middot; {repo.language}</span>
+                      )}
+                    </a>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
           </div>
 
-          {/* LeetCode Card (Solved Gauge + Easy/Med/Hard, Badges Excluded) */}
+          {/* LeetCode Card (Live Solved Gauge + Easy/Med/Hard, Badges Excluded) */}
           <div className="lg:col-span-6 bg-white dark:bg-[#182119] border border-[#B8CFB3]/35 dark:border-[#2B3A2C] rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-sm flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-3 pb-3.5 border-b border-[#B8CFB3]/25 dark:border-[#273529] mb-4">
@@ -1257,7 +1334,7 @@ function CodingActivity({ isDark }) {
                       LeetCode
                     </h3>
                     <span className="font-mono text-xs text-[#526054] dark:text-[#8E9F90] block truncate">
-                      @{leetcode.username}
+                      @05737hK6SI
                     </span>
                   </div>
                 </div>
@@ -1273,60 +1350,90 @@ function CodingActivity({ isDark }) {
                 </a>
               </div>
 
-              <LeetCodeSolvedWidget leetcode={leetcode} isDark={isDark} />
-            </div>
-
-            {/* Subtle Footer: Language & Latest Accepted */}
-            <div className="pt-3 mt-4 border-t border-[#B8CFB3]/25 dark:border-[#273529] flex items-center justify-between flex-wrap gap-2 text-xs text-[#526054] dark:text-[#8E9F90]">
-              <span className="inline-flex items-center gap-1.5">
-                <i className="fas fa-terminal text-[10px] text-[#4D684B] dark:text-[#A3C49D]"></i>
-                <span>Primary: <strong className="font-semibold text-[#1C241E] dark:text-[#F2F6F2]">{leetcode.primaryLanguage}</strong></span>
-              </span>
-
-              {leetcode.recentAccepted && leetcode.recentAccepted.length > 0 && (
-                <a
-                  href={`https://leetcode.com/problems/${leetcode.recentAccepted[0].slug}/`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 hover:text-[#4D684B] dark:hover:text-[#A3C49D] transition-colors truncate max-w-full"
-                >
-                  <i className="fas fa-circle-check text-[10px] text-[#0D9488] dark:text-[#2DD4BF]"></i>
-                  <span className="truncate">Latest: {leetcode.recentAccepted[0].title}</span>
-                </a>
+              {leetcode ? (
+                <LeetCodeSolvedWidget leetcode={leetcode} isDark={isDark} />
+              ) : syncing ? (
+                <div className="flex flex-col sm:flex-row items-center gap-4 py-2 animate-pulse" aria-label="Loading live LeetCode statistics">
+                  <div className="w-[152px] h-[152px] rounded-full bg-[#FEFAF3] dark:bg-[#131A14] border border-[#B8CFB3]/30 dark:border-[#243226] shrink-0"></div>
+                  <div className="w-full flex-1 space-y-2.5">
+                    {[0, 1, 2].map(i => (
+                      <div key={i} className="h-12 rounded-xl bg-[#FEFAF3] dark:bg-[#131A14] border border-[#B8CFB3]/30 dark:border-[#243226]"></div>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <div className="rounded-xl bg-[#FEFAF3] dark:bg-[#131A14] border border-[#B8CFB3]/30 dark:border-[#243226] p-4 text-xs text-[#526054] dark:text-[#8E9F90] my-2">
+                  Live LeetCode statistics could not be loaded right now. View solved problems and submission activity directly on{' '}
+                  <a href={LEETCODE_PROFILE_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#4D684B] dark:text-[#A3C49D] underline">
+                    leetcode.com/u/05737hK6SI
+                  </a>.
+                </div>
               )}
             </div>
+
+            {/* Subtle Footer: Primary Language & Latest Accepted */}
+            {leetcode && (leetcode.primaryLanguage || (leetcode.recentAccepted && leetcode.recentAccepted.length > 0)) && (
+              <div className="pt-3 mt-4 border-t border-[#B8CFB3]/25 dark:border-[#273529] flex items-center justify-between flex-wrap gap-2 text-xs text-[#526054] dark:text-[#8E9F90]">
+                {leetcode.primaryLanguage && (
+                  <span className="inline-flex items-center gap-1.5">
+                    <i className="fas fa-terminal text-[10px] text-[#4D684B] dark:text-[#A3C49D]"></i>
+                    <span>Primary: <strong className="font-semibold text-[#1C241E] dark:text-[#F2F6F2]">{leetcode.primaryLanguage}</strong></span>
+                  </span>
+                )}
+
+                {leetcode.recentAccepted && leetcode.recentAccepted.length > 0 && (
+                  <a
+                    href={`https://leetcode.com/problems/${leetcode.recentAccepted[0].slug}/`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 hover:text-[#4D684B] dark:hover:text-[#A3C49D] transition-colors truncate max-w-full"
+                  >
+                    <i className="fas fa-circle-check text-[10px] text-[#0D9488] dark:text-[#2DD4BF]"></i>
+                    <span className="truncate">Latest: {leetcode.recentAccepted[0].title}</span>
+                  </a>
+                )}
+              </div>
+            )}
           </div>
 
         </div>
 
-        {/* Row 2: Unified Yearly Heatmaps (GitHub Contributions + LeetCode Submissions) */}
-        <div className="bg-white dark:bg-[#182119] border border-[#B8CFB3]/35 dark:border-[#2B3A2C] rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-sm space-y-6">
-          <ActivityHeatmap
-            platformLabel="GitHub"
-            totalCount={github.totalContributions}
-            unitSingular="contribution"
-            unitPlural="contributions"
-            activeDays={github.activeDays}
-            maxStreak={github.maxStreak}
-            streakLabel="All-time max streak"
-            days={github.contributions}
-            isDark={isDark}
-          />
+        {/* Row 2: Live Yearly Heatmaps */}
+        {showHeatmaps && (
+          <div className="bg-white dark:bg-[#182119] border border-[#B8CFB3]/35 dark:border-[#2B3A2C] rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-sm space-y-6">
+            {github && github.contributions && github.contributions.length > 0 && (
+              <ActivityHeatmap
+                platformLabel="GitHub"
+                totalCount={github.totalContributions}
+                unitSingular="contribution"
+                unitPlural="contributions"
+                activeDays={github.activeDays}
+                maxStreak={github.maxStreak}
+                streakLabel="All-time max streak"
+                days={github.contributions}
+                isDark={isDark}
+              />
+            )}
 
-          <div className="border-t border-[#B8CFB3]/25 dark:border-[#273529]"></div>
+            {github && github.contributions.length > 0 && leetcode && leetcode.days && leetcode.days.length > 0 && (
+              <div className="border-t border-[#B8CFB3]/25 dark:border-[#273529]"></div>
+            )}
 
-          <ActivityHeatmap
-            platformLabel="LeetCode"
-            totalCount={leetcode.totalSubmissions}
-            unitSingular="submission"
-            unitPlural="submissions"
-            activeDays={leetcode.activeDays}
-            maxStreak={leetcode.maxStreak}
-            streakLabel="All-time max streak"
-            days={leetcode.days}
-            isDark={isDark}
-          />
-        </div>
+            {leetcode && leetcode.days && leetcode.days.length > 0 && (
+              <ActivityHeatmap
+                platformLabel="LeetCode"
+                totalCount={leetcode.totalSubmissions}
+                unitSingular="submission"
+                unitPlural="submissions"
+                activeDays={leetcode.activeDays}
+                maxStreak={leetcode.maxStreak}
+                streakLabel="All-time max streak"
+                days={leetcode.days}
+                isDark={isDark}
+              />
+            )}
+          </div>
+        )}
 
       </div>
     </section>
@@ -1334,23 +1441,30 @@ function CodingActivity({ isDark }) {
 }
 
 // ==========================================================================
-// Experience & Journey Timeline (Accurate: Nexhack Top 15, Dextrix Top 6)
+// Experience & Journey Timeline (Newest First, Aligned with Resume)
 // ==========================================================================
 function Experience() {
   const entries = [
     {
-      year: "Sept 2026",
+      year: "Sep 2026",
       badge: "Top 15 Finalist",
       title: "Nexhack Hackathon — Built Raksha",
       org: "National Collegiate Hackathon",
-      desc: "Ranked in the Top 15 for building Raksha (RakshaNet AI), a zero-internet peer-to-peer phone mesh system that relays encrypted emergency distress signals in cell dead-zones."
+      desc: "Ranked in the Top 15 for building Raksha, a zero-internet peer-to-peer phone mesh system that relays encrypted emergency distress signals across cellular dead-zones."
+    },
+    {
+      year: "Jun 2026 – Aug 2026",
+      badge: "Summer Trainee",
+      title: "Summer Trainee, AI Using Python — ShapeMySkills by DUCAT, Delhi (Jun 2026 – Aug 2026)",
+      org: "Applied AI & Machine Learning Training",
+      desc: "Engineered the capstone LegalMind AI on the CUAD dataset (510 contracts, 41 clause categories), combining a TF-IDF and Logistic Regression classifier with a rule-based JSON risk engine. Built deep learning benchmarks using a Keras MLP, shipped an interactive Streamlit application, authored an IEEE SRS-style specification, and delivered a 4-page Power BI executive dashboard."
     },
     {
       year: "2026",
-      badge: "SIH Nominee",
-      title: "Team Leader — BitVerse 404 (Smart India Hackathon 2026)",
+      badge: "SIH 2026 Nominee",
+      title: "Team Leader, BitVerse 404 — ORCA-Intel (Smart India Hackathon 2026 Nominee)",
       org: "Nominated by Institute of Information Technology and Management (IITM)",
-      desc: "Leading a team of 6 students designing ORCA-Intel for ISRO's coastal challenge, building an offline mobile co-pilot that keeps fishermen safe in boundary waters."
+      desc: "Led a 6-student team on ISRO's coastal-safety challenge (Smart India Hackathon 2026 Nominee), building ORCA-Intel — a 100% offline Android app guiding fishermen toward fishing zones with proactive 15-minute border alerts."
     },
     {
       year: "Feb 2026",
@@ -1360,39 +1474,25 @@ function Experience() {
       desc: "Awarded Top 6 Finalist for creating Awaaz Mobile, an offline real-time Indian Sign Language translator turning gestures into text and speech on-device."
     },
     {
-      year: "June 2026 – Aug 2026",
-      badge: "Summer Trainee",
-      title: "Summer Trainee — Applied AI with Python",
-      org: "ShapeMySkills by DUCAT, Delhi",
-      desc: "Developed the LegalMind AI contract analysis capstone on 510 contracts. Gained hands-on experience in machine learning, deep learning benchmarks, and interactive Power BI executive dashboards."
-    },
-    {
       year: "2025 – Present",
       badge: "Campus Leadership",
-      title: "Class Representative & Lafz Debate Society Member",
+      title: "Class Representative & Lafz Literary & Debate Society",
       org: "IITM Delhi (GGSIP University)",
-      desc: "Elected Class Representative for our BCA cohort; active speaker and event coordinator with the Lafz Debate and Literary Society."
-    },
-    {
-      year: "2025 – 2028",
-      badge: "Degree",
-      title: "Bachelor of Computer Applications (BCA)",
-      org: "Institute of Information Technology and Management (IITM), Delhi",
-      desc: "Affiliated with Guru Gobind Singh Indraprastha University. Coursework in Data Structures, Database Systems (SQL), Object-Oriented Programming, and Web Technologies."
+      desc: "Class Representative, IITM Delhi; Lafz Literary & Debate Society member (speaker, event coordinator)."
     }
   ];
 
   return (
-    <section id="experience" className="py-6 sm:py-10 md:py-16 bg-white/40 dark:bg-[#161D17]/40 border-b border-[#B8CFB3]/25 dark:border-[#273529] transition-colors">
+    <section id="experience" className="scroll-mt-16 sm:scroll-mt-20 py-6 sm:py-10 md:py-16 bg-white/40 dark:bg-[#161D17]/40 border-b border-[#B8CFB3]/25 dark:border-[#273529] transition-colors">
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
         
         <div className="mb-4 sm:mb-8">
           <span className="font-mono text-xs uppercase tracking-widest text-[#4D684B] dark:text-[#A3C49D] font-semibold">Journey</span>
           <h2 className="font-serif text-2xl sm:text-4xl text-[#1C241E] dark:text-[#F2F6F2] font-normal mt-1 mb-2">
-            Experience & Milestones
+            Experience &amp; Milestones
           </h2>
           <p className="text-xs sm:text-base text-[#4A564C] dark:text-[#A8BBA7]">
-            Milestones from my hackathons, technical training, and leadership.
+            Milestones from hackathons, technical training, and campus leadership.
           </p>
         </div>
 
@@ -1417,6 +1517,104 @@ function Experience() {
           ))}
         </div>
 
+      </div>
+    </section>
+  );
+}
+
+// ==========================================================================
+// Education Section (Dedicated Section Matching Resume)
+// ==========================================================================
+function Education() {
+  const coursework = [
+    "Data Structures & Algorithms",
+    "Database Systems (SQL)",
+    "OOP",
+    "Web Technologies",
+    "Software Engineering"
+  ];
+
+  return (
+    <section id="education" className="scroll-mt-16 sm:scroll-mt-20 py-6 sm:py-10 md:py-16 border-b border-[#B8CFB3]/25 dark:border-[#273529] transition-colors">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6">
+        <div className="mb-4 sm:mb-8">
+          <span className="font-mono text-xs uppercase tracking-widest text-[#4D684B] dark:text-[#A3C49D] font-semibold">Academics</span>
+          <h2 className="font-serif text-2xl sm:text-4xl text-[#1C241E] dark:text-[#F2F6F2] font-normal mt-1 mb-2">
+            Education
+          </h2>
+        </div>
+
+        <div className="bg-white dark:bg-[#182119] border border-[#B8CFB3]/35 dark:border-[#2B3A2C] rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-7 shadow-sm">
+          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 pb-4 border-b border-[#B8CFB3]/25 dark:border-[#273529] mb-4">
+            <div>
+              <h3 className="font-serif text-lg sm:text-2xl font-medium text-[#1C241E] dark:text-[#F2F6F2]">
+                Bachelor of Computer Applications (BCA)
+              </h3>
+              <div className="text-xs sm:text-sm font-medium text-[#4D684B] dark:text-[#A3C49D] mt-1">
+                Institute of Information Technology and Management (IITM), Delhi
+              </div>
+              <div className="text-xs italic text-[#526054] dark:text-[#8E9F90] mt-0.5">
+                Affiliated with Guru Gobind Singh Indraprastha University
+              </div>
+            </div>
+            <span className="font-mono text-xs font-semibold px-3 py-1 rounded-full bg-[#F6E2E9] dark:bg-[#223023] text-[#4D684B] dark:text-[#A3C49D] w-fit shrink-0">
+              2025–2028
+            </span>
+          </div>
+
+          <div>
+            <span className="font-mono text-[11px] uppercase tracking-wider font-semibold text-[#526054] dark:text-[#8E9F90] block mb-2">
+              Relevant Coursework
+            </span>
+            <div className="flex flex-wrap gap-2">
+              {coursework.map((course) => (
+                <span
+                  key={course}
+                  className="font-mono text-xs px-3 py-1 rounded-lg bg-[#FEFAF3] dark:bg-[#131A14] border border-[#B8CFB3]/40 dark:border-[#273529] text-[#1C241E] dark:text-[#E8F0E7]"
+                >
+                  {course}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ==========================================================================
+// Certifications Section (Cisco Networking Academy Only)
+// ==========================================================================
+function Certifications() {
+  return (
+    <section id="certifications" className="scroll-mt-16 sm:scroll-mt-20 py-6 sm:py-10 md:py-14 bg-white/40 dark:bg-[#161D17]/40 border-b border-[#B8CFB3]/25 dark:border-[#273529] transition-colors">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6">
+        <div className="mb-4 sm:mb-6">
+          <span className="font-mono text-xs uppercase tracking-widest text-[#4D684B] dark:text-[#A3C49D] font-semibold">Credentials</span>
+          <h2 className="font-serif text-2xl sm:text-4xl text-[#1C241E] dark:text-[#F2F6F2] font-normal mt-1">
+            Certifications
+          </h2>
+        </div>
+
+        <div className="bg-white dark:bg-[#182119] border border-[#B8CFB3]/35 dark:border-[#2B3A2C] rounded-2xl p-4 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-start sm:items-center gap-3.5">
+            <div className="w-10 h-10 rounded-xl bg-[#F6E2E9] dark:bg-[#223023] flex items-center justify-center text-[#4D684B] dark:text-[#A3C49D] shrink-0">
+              <i className="fas fa-certificate"></i>
+            </div>
+            <div>
+              <h3 className="font-serif text-base sm:text-lg font-medium text-[#1C241E] dark:text-[#F2F6F2]">
+                Data Science Essentials with Python
+              </h3>
+              <p className="text-xs sm:text-sm text-[#4A564C] dark:text-[#A8BBA7]">
+                Cisco Networking Academy
+              </p>
+            </div>
+          </div>
+          <span className="font-mono text-xs font-semibold px-3 py-1 rounded-full bg-[#FEFAF3] dark:bg-[#131A14] border border-[#B8CFB3]/40 dark:border-[#273529] text-[#4D684B] dark:text-[#A3C49D] w-fit shrink-0">
+            Dec 2025
+          </span>
+        </div>
       </div>
     </section>
   );
@@ -1548,7 +1746,7 @@ function Contact() {
               Start a Conversation
             </h2>
             <p className="text-xs sm:text-base text-[#4A564C] dark:text-[#A8BBA7]">
-              Have a project, freelance idea, or tech role in mind? Feel free to reach out anytime!
+              Seeking a Software / AI internship, and open to select projects. Feel free to reach out anytime!
             </p>
           </div>
 
@@ -1808,6 +2006,8 @@ function App() {
         <Skills />
         <CodingActivity isDark={isDark} />
         <Experience />
+        <Education />
+        <Certifications />
         <Contact />
       </main>
       <Footer />
