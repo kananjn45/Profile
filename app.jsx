@@ -14,7 +14,7 @@ import {
   formatReadableDate,
   GITHUB_PROFILE_URL,
   LEETCODE_PROFILE_URL
-} from './coding-stats.js?v=2.3';
+} from './coding-stats.js?v=2.6';
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
 import { getFirestore, collection, addDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
 
@@ -1216,7 +1216,7 @@ function CodingActivity({ isDark }) {
                         <div className="font-serif text-xl font-semibold text-[#4D684B] dark:text-[#A3C49D]">
                           {github.totalContributions}
                         </div>
-                        <div className="text-[11px] font-medium text-[#526054] dark:text-[#8E9F90]">Yearly Contribs</div>
+                        <div className="text-[11px] font-medium leading-tight text-[#526054] dark:text-[#8E9F90]">Contributions in the past year</div>
                       </div>
                     )}
                     {github.publicRepos !== null && (

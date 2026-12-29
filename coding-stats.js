@@ -7,7 +7,7 @@ export const GITHUB_PROFILE_URL = 'https://github.com/kananjn45';
 export const LEETCODE_USERNAME = '05737hK6SI';
 export const LEETCODE_PROFILE_URL = 'https://leetcode.com/u/05737hK6SI/';
 
-const CACHE_KEY = 'kanan_portfolio_coding_cache_v2';
+const CACHE_KEY = 'kanan_portfolio_coding_cache_v3';
 const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes fresh cache window
 
 const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -46,6 +46,33 @@ export function formatReadableDate(isoStr) {
 function getLocalTodayIso() {
   const now = new Date();
   return toIsoDateUTC(new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())));
+}
+
+export function buildRollingGitHubSeries(prevContributions = [], currContributions = []) {
+  const todayIso = getLocalTodayIso();
+  const todayDt = parseIsoUTC(todayIso);
+  const cutoffDt = new Date(Date.UTC(todayDt.getUTCFullYear(), todayDt.getUTCMonth(), todayDt.getUTCDate() - 364));
+  const cutoffIso = toIsoDateUTC(cutoffDt);
+
+  const byDate = new Map();
+  for (const entry of [...(prevContributions || []), ...(currContributions || [])]) {
+    if (!entry || typeof entry.date !== 'string') continue;
+    if (entry.date < cutoffIso || entry.date > todayIso) continue;
+    byDate.set(entry.date, {
+      date: entry.date,
+      count: entry.count || 0,
+      level: entry.level || 0
+    });
+  }
+
+  const contributions = Array.from(byDate.values()).sort((a, b) => a.date.localeCompare(b.date));
+  const stats = computeStreaks(contributions);
+  return {
+    contributions,
+    totalContributions: stats.totalCount,
+    activeDays: stats.activeDays,
+    maxStreak: stats.maxStreak
+  };
 }
 
 export function computeStreaks(days) {
@@ -261,10 +288,12 @@ export function summarizeLanguages(repos) {
 }
 
 export async function fetchCodingActivity() {
-  const [ghUserRes, ghReposRes, ghContribRes, lcPrimaryRes, lcSecondaryRes] = await Promise.allSettled([
+  const year = new Date().getFullYear();
+  const [ghUserRes, ghReposRes, ghPrevContribRes, ghCurrContribRes, lcPrimaryRes, lcSecondaryRes] = await Promise.allSettled([
     fetchJsonWithTimeout(`https://api.github.com/users/${GITHUB_USERNAME}`),
     fetchJsonWithTimeout(`https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100&sort=pushed`),
-    fetchJsonWithTimeout(`https://github-contributions-api.jogruber.de/v4/${GITHUB_USERNAME}?y=last`),
+    fetchJsonWithTimeout(`https://github-contributions-api.jogruber.de/v4/${GITHUB_USERNAME}?y=${year - 1}`),
+    fetchJsonWithTimeout(`https://github-contributions-api.jogruber.de/v4/${GITHUB_USERNAME}?y=${year}`),
     fetchJsonWithTimeout(`https://leetcode-api-faisalshohag.vercel.app/${LEETCODE_USERNAME}`),
     fetchJsonWithTimeout(`https://competeapi.vercel.app/user/leetcode/${LEETCODE_USERNAME}`)
   ]);
@@ -272,11 +301,13 @@ export async function fetchCodingActivity() {
   let github = null;
   const ghUserOk = ghUserRes.status === 'fulfilled' && typeof ghUserRes.value?.public_repos === 'number';
   const ghReposOk = ghReposRes.status === 'fulfilled' && Array.isArray(ghReposRes.value);
-  const ghContribOk =
-    ghContribRes.status === 'fulfilled' &&
-    Array.isArray(ghContribRes.value?.contributions) &&
-    ghContribRes.value.contributions.length > 0 &&
-    typeof ghContribRes.value.contributions[0]?.date === 'string';
+  const ghPrevContribOk =
+    ghPrevContribRes.status === 'fulfilled' &&
+    Array.isArray(ghPrevContribRes.value?.contributions);
+  const ghCurrContribOk =
+    ghCurrContribRes.status === 'fulfilled' &&
+    Array.isArray(ghCurrContribRes.value?.contributions);
+  const ghContribOk = ghPrevContribOk || ghCurrContribOk;
 
   if (ghUserOk || ghReposOk || ghContribOk) {
     github = {
@@ -309,12 +340,16 @@ export async function fetchCodingActivity() {
     }
 
     if (ghContribOk) {
-      const contribs = ghContribRes.value.contributions;
-      const stats = computeStreaks(contribs);
-      github.contributions = contribs;
-      github.totalContributions = ghContribRes.value.total?.lastYear ?? stats.totalCount;
-      github.activeDays = stats.activeDays;
-      github.maxStreak = stats.maxStreak;
+      const rolling = buildRollingGitHubSeries(
+        ghPrevContribOk ? ghPrevContribRes.value.contributions : [],
+        ghCurrContribOk ? ghCurrContribRes.value.contributions : []
+      );
+      if (rolling.contributions.length > 0) {
+        github.contributions = rolling.contributions;
+        github.totalContributions = rolling.totalContributions;
+        github.activeDays = rolling.activeDays;
+        github.maxStreak = rolling.maxStreak;
+      }
     }
   }
 
